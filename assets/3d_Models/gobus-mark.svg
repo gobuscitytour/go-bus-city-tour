@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GoBus">
+  <title>GoBus</title>
+  <rect width="128" height="128" rx="30" fill="#0A1F44"/>
+  <g fill="#41B6E6"><path d="M12 50 L42 44 L39 51Z"/><path d="M16 65 L42 61 L39 67Z"/><path d="M22 80 L42 78 L39 84Z"/></g>
+  <g transform="translate(13.6 0) skewX(-12)"><circle cx="74" cy="64" r="34" fill="#FFFFFF"/><circle cx="74" cy="64" r="26" fill="#0A1F44"/></g>
+  <path fill="#E4002B" d="M76.00,43.00 L80.80,55.69 L94.19,53.50 L85.60,64.00 L94.19,74.50 L80.80,72.31 L76.00,85.00 L71.20,72.31 L57.81,74.50 L66.40,64.00 L57.81,53.50 L71.20,55.69Z"/>
+</svg>
