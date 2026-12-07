@@ -743,13 +743,10 @@ html{background:var(--paper)}
 .hero__lead{margin:1.3rem 0 2rem;max-width:40ch;font-size:clamp(1.02rem,1.35vw,1.15rem);color:#E6ECF3}
 .hero__clean .btn--ghost{background:#fff;color:var(--ink);border-color:#fff}
 .hero__clean .btn--ghost:hover{background:rgba(255,255,255,.88)}
-.hero__facts{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;list-style:none;margin:clamp(2.5rem,5vw,3.5rem) 0 0;padding:1.4rem 0 0;border-top:1px solid rgba(255,255,255,.18);max-width:640px}
-.hero__facts b{display:block;font-size:1rem;font-weight:600}
-.hero__facts span{font-size:.84rem;color:#B8C4D3}
 .mqsec{padding:clamp(2.5rem,5vw,3.5rem) 0;background:var(--paper)}
 .mqsec .mq{margin:0}
 .mqsec .mcard{box-shadow:0 14px 34px rgba(10,20,36,.08);border-color:var(--line);background:#fff}
-@media(max-width:760px){.hero__bg{background-position:72% center}.hero__shade{background:linear-gradient(180deg,rgba(5,10,20,.55) 0%,rgba(5,10,20,.35) 40%,rgba(5,10,20,.85) 100%)}.hero{justify-content:flex-end}.hero__facts{gap:.9rem 1.6rem}}
+@media(max-width:760px){.hero__bg{background-position:72% center}.hero__shade{background:linear-gradient(180deg,rgba(5,10,20,.55) 0%,rgba(5,10,20,.35) 40%,rgba(5,10,20,.85) 100%)}.hero{justify-content:flex-end}}
 /* Services line: flush under the hero, moves with scroll */
 .tq{overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line);padding:clamp(.9rem,1.6vw,1.2rem) 0;margin:0}
 .tq__track{display:flex;align-items:center;width:max-content;list-style:none;margin:0;padding:0;will-change:transform}
@@ -1467,9 +1464,6 @@ html:not(.is-loading) .hero .hq{animation:hqIn .9s .2s cubic-bezier(.2,.7,.2,1) 
 .hero__clean h1{font-size:clamp(2.8rem,5.2vw,5rem);font-weight:700;line-height:.98;letter-spacing:-.045em;max-width:12ch}
 .hero__clean h1 em{display:inline;font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;font-size:1em;color:#fff!important;background:linear-gradient(transparent 66%,rgba(228,0,43,.9) 66% 88%,transparent 88%)}
 .hero__copy .hero__lead{margin:1.3rem 0 0;max-width:42ch;font-size:clamp(1.02rem,1.35vw,1.15rem);color:#E6ECF3}
-.hero__copy .hero__facts{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;list-style:none;margin:clamp(2.2rem,4vw,3rem) 0 0;padding:1.3rem 0 0;border-top:1px solid rgba(255,255,255,.18);max-width:620px}
-.hero__copy .hero__facts b{display:block;font-size:1rem;font-weight:700}
-.hero__copy .hero__facts span{font-size:.84rem;color:#B8C4D3}
 .hero__shade{background:linear-gradient(90deg,rgba(5,10,20,.86) 0%,rgba(5,10,20,.66) 40%,rgba(5,10,20,.22) 64%,rgba(5,10,20,.35) 100%),linear-gradient(180deg,rgba(5,10,20,.45) 0%,rgba(5,10,20,0) 25%)}
 @media(max-width:760px){.hero__shade{background:linear-gradient(180deg,rgba(5,10,20,.65) 0%,rgba(5,10,20,.5) 50%,rgba(5,10,20,.78) 100%)}}
 /* Navbar once scrolled: solid white bar, black text, active link marked with the red underline (top-of-page look unchanged) */
@@ -1978,11 +1972,6 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       <p class="hero__kw">Charter bus rental in Chicago</p>
       <h1 id="hero-title">Charter buses for <em>every group</em> in Chicago.</h1>
       <p class="hero__lead">Modern coaches and professional drivers for groups of 14 to 56. One clear price, no surprises.</p>
-      <ul class="hero__facts" aria-label="At a glance">
-        <li><b>14–56</b><span>seats per coach</span></li>
-        <li><b>O'Hare · Midway</b><span>group transfers</span></li>
-        <li><b>One way · Round trip · Hourly</b><span>charters</span></li>
-      </ul>
     </div>
   </div>
   <div class="hq">
@@ -2008,7 +1997,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
     <div class="cx__avs" aria-hidden="true"><span><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&crop=faces&w=96&h=96&q=70" alt="" width="96" height="96" loading="lazy" decoding="async" /></span><span><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&crop=faces&w=96&h=96&q=70" alt="" width="96" height="96" loading="lazy" decoding="async" /></span><span><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&crop=faces&w=96&h=96&q=70" alt="" width="96" height="96" loading="lazy" decoding="async" /></span><span><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&crop=faces&w=96&h=96&q=70" alt="" width="96" height="96" loading="lazy" decoding="async" /></span><span class="cx__more">+</span></div>
     <div><b>Trusted by Chicago <em>groups</em></b><span><i aria-hidden="true">★★★★★</i> 5.0 average rating</span></div>
   </div></div>
-  <div class="hero__more"><a class="hero__down" href="#fleet" aria-label="Scroll to our fleet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+  <div class="hero__more"><a class="hero__down" href="#fleet" aria-label="Scroll to trip options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
   </div>
 </section>
 
@@ -2036,50 +2025,50 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
 <section class="section fleetsec" id="fleet" aria-labelledby="fleet-title">
   <div class="wrap">
     <div class="section-head rv">
-      <div><p class="eyebrow">Our fleet</p>
-      <h2 id="fleet-title">Pick the right bus <em class="nl">for your group.</em></h2></div>
-      <p class="lead">From a small van to a full-size motorcoach. Tell us your headcount and we'll match the vehicle, or combine several for bigger groups.</p>
+      <div><p class="eyebrow">Trip options</p>
+      <h2 id="fleet-title">Pick the right service <em class="nl">for your trip.</em></h2></div>
+      <p class="lead">Going one way, there and back, or need us for a few hours? Choose how you want to ride and we'll take care of the rest.</p>
     </div>
     <div class="fv rv">
       <div class="fc">
         <article class="fc__card">
-          <div class="fc__media"><img src="https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?auto=format&fit=crop&w=1200&q=80" srcset="https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?auto=format&fit=crop&w=1200&q=80 900w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 32vw" alt="Full-size luxury motorcoach" width="900" height="560" loading="lazy" decoding="async" /></div>
+          <div class="fc__media"><img src="assets/img/service-one-way.jpg" alt="GoBus coach parked on the Chicago Riverwalk" width="768" height="768" loading="lazy" decoding="async" /></div>
           <div class="fc__body">
-            <p class="fc__pax"><b>56</b><span>passengers<br />max</span></p>
+            <p class="fc__pax"><b>→</b><span>one<br />way</span></p>
             <div class="fc__text">
-              <h3>Full-size motorcoach</h3>
-              <p>Our largest coach, for big groups, long trips and company-wide events.</p>
+              <h3>One way</h3>
+              <p>We pick you up and drop you at your destination. Simple, direct and on time.</p>
             </div>
           </div>
-          <div class="fc__best"><p>Best for</p><ul class="fc__tags"><li>Corporate</li><li>Sports</li><li>Long trips</li></ul></div>
-          <div class="fc__cta"><a class="btn btn--red" href="#quote"><span class="btn__tx">Quote this vehicle</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+          <div class="fc__best"><p>Best for</p><ul class="fc__tags"><li>Airport</li><li>Events</li><li>Drop-offs</li></ul></div>
+          <div class="fc__cta"><a class="btn btn--red" href="#quote" data-trip="One way"><span class="btn__tx">Quote this trip</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
         </article>
         <article class="fc__card">
-          <div class="fc__media"><img src="https://images.unsplash.com/photo-1546347930-c3a16cd9ff0a?auto=format&fit=crop&w=1200&q=80" srcset="https://images.unsplash.com/photo-1546347930-c3a16cd9ff0a?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1546347930-c3a16cd9ff0a?auto=format&fit=crop&w=1200&q=80 900w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 32vw" alt="Mid-size white coach bus" width="900" height="560" loading="lazy" decoding="async" /></div>
+          <div class="fc__media"><img src="assets/img/service-round-trip.jpg" alt="Front of the GoBus coach beside Cloud Gate in Chicago" width="741" height="741" loading="lazy" decoding="async" /></div>
           <div class="fc__body">
-            <p class="fc__pax"><b>35</b><span>passengers<br />max</span></p>
+            <p class="fc__pax"><b>⇄</b><span>round<br />trip</span></p>
             <div class="fc__text">
-              <h3>Mid-size coach</h3>
-              <p>A good fit for mid-size groups, wedding shuttles and city travel.</p>
+              <h3>Round trip</h3>
+              <p>We take you there and bring you back, with the return time set in advance.</p>
             </div>
           </div>
-          <div class="fc__best"><p>Best for</p><ul class="fc__tags"><li>Weddings</li><li>School trips</li><li>City tours</li></ul></div>
-          <div class="fc__cta"><a class="btn btn--red" href="#quote"><span class="btn__tx">Quote this vehicle</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+          <div class="fc__best"><p>Best for</p><ul class="fc__tags"><li>Weddings</li><li>School trips</li><li>Games</li></ul></div>
+          <div class="fc__cta"><a class="btn btn--red" href="#quote" data-trip="Round trip"><span class="btn__tx">Quote this trip</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
         </article>
         <article class="fc__card">
-          <div class="fc__media"><img src="https://images.unsplash.com/photo-1688619102725-f2fd886313e6?auto=format&fit=crop&w=1200&q=80" srcset="https://images.unsplash.com/photo-1688619102725-f2fd886313e6?auto=format&fit=crop&w=600&q=80 600w, https://images.unsplash.com/photo-1688619102725-f2fd886313e6?auto=format&fit=crop&w=1200&q=80 900w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 32vw" alt="White passenger van" width="900" height="560" loading="lazy" decoding="async" /></div>
+          <div class="fc__media"><img src="assets/img/service-hourly.jpg" alt="GoBus Chicago City Tour coach under the Chicago skyline" width="741" height="741" loading="lazy" decoding="async" /></div>
           <div class="fc__body">
-            <p class="fc__pax"><b>14</b><span>passengers<br />max</span></p>
+            <p class="fc__pax"><b>1h</b><span>per<br />hour</span></p>
             <div class="fc__text">
-              <h3>Passenger van</h3>
-              <p>For small groups, airport runs and tight downtown streets.</p>
+              <h3>Hourly</h3>
+              <p>Keep the vehicle and driver with you for as long as you need, with as many stops as you like.</p>
             </div>
           </div>
-          <div class="fc__best"><p>Best for</p><ul class="fc__tags"><li>Airport</li><li>Small teams</li><li>VIP</li></ul></div>
-          <div class="fc__cta"><a class="btn btn--red" href="#quote"><span class="btn__tx">Quote this vehicle</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+          <div class="fc__best"><p>Best for</p><ul class="fc__tags"><li>City tours</li><li>Multi-stop</li><li>Nights out</li></ul></div>
+          <div class="fc__cta"><a class="btn btn--red" href="#quote" data-trip="Multi-stop / hourly"><span class="btn__tx">Quote this trip</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
         </article>
       </div>
-      <p class="fv__foot"><b>Not sure which size you need?</b> Send your group size and we'll recommend the vehicle. <a href="#quote">Match my group</a></p>
+      <p class="fv__foot"><b>Not sure which service you need?</b> Tell us about your trip and we'll recommend the best option. <a href="#quote">Help me choose</a></p>
     </div>
   </div>
 </section>
@@ -2089,8 +2078,8 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
   <div class="wrap">
     <div class="section-head rv">
       <div><p class="eyebrow">Where we drive</p>
-      <h2 id="where-title">From the airport curb <em class="nl">to the stadium gate.</em></h2></div>
-      <p class="lead">The trips Chicago groups book with us most, one way, round trip, multi-stop or by the hour. If it is on your schedule, we can get you there.</p>
+      <h2 id="where-title">Anywhere in Chicago, <em class="nl">door to door.</em></h2></div>
+      <p class="lead">We drive all across Chicago, every neighborhood, suburb and venue. Below are a few popular stops, but wherever you need to go in the city, book the bus and we'll take you there.</p>
     </div>
     <div class="wd rv">
       <article class="wd__card">
@@ -2131,7 +2120,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       </article>
     </div>
     <div class="wd__cta"><a class="btn btn--red" href="#quote"><span class="btn__tx">Plan my trip</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-    <p class="wd__note">Drive times are typical off-peak estimates from the Loop. Rush hour and event days can add time.</p>
+    <p class="wd__note">Don't see your stop? We go anywhere in Chicago, just add it to your quote. Drive times are typical off-peak estimates from the Loop.</p>
   </div>
 </section>
 
@@ -2468,7 +2457,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       <nav aria-label="Company">
         <h3>Explore</h3>
         <ul>
-          <li><a href="#fleet">Our fleet</a></li>
+          <li><a href="#fleet">Trip options</a></li>
           <li><a href="#where">Where we drive</a></li>
           <li hidden><a href="#tour">Chicago City Tour</a></li>
           <li><a href="#about">About us</a></li>
@@ -2526,6 +2515,7 @@ if('IntersectionObserver' in window){
 }
 
 // Preselect service when clicking a service's quote link
+document.querySelectorAll('[data-trip]').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById('trip')?.closest('.dd');if(!d)return;d.querySelector('input[type=hidden]').value=a.dataset.trip;const t=d.querySelector('.dd__tx');t.textContent=a.dataset.trip;t.classList.remove('is-ph');}));
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById('service')?.closest('.dd');if(!d)return;d.querySelector('input[type=hidden]').value=a.dataset.service;const t=d.querySelector('.dd__tx');t.textContent=a.dataset.service;t.classList.remove('is-ph');}));
 
 // Forms show a confirmation only. TODO: connect to your backend / email service.
