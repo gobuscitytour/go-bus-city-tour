@@ -1,0 +1,5 @@
+# Go Bus City Travel
+User-agent: *
+Allow: /
+
+Sitemap: https://www.gobuschicago.com/sitemap.xml

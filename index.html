@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <!-- ================= SEO ================= -->
-<title>Go Bus City Travel</title>
+<title>Charter Bus Rental in Chicago | Go Bus City Travel</title>
 <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high" />
 <meta name="description" content="Charter bus and private coach rental in Chicago for corporate events, weddings, school trips, sports teams and O'Hare &amp; Midway airport transfers. 14 to 56 passengers. Get a free quote." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -58,7 +58,7 @@
       "alternateName": "GO BUS",
       "description": "Charter and private bus rental in Chicago for corporate events, weddings, school trips, sports teams, airport transfers and private group tours.",
       "url": "https://www.gobuschicago.com/",
-      "logo": "https://www.gobuschicago.com/assets/img/gobus-logo.svg",
+      "logo": "https://www.gobuschicago.com/assets/img/logo2.jpeg",
       "image": "https://images.unsplash.com/photo-1742234574058-56ed4c02fc35?auto=format&fit=crop&w=1200&q=80",
       "telephone": "+1-312-555-0197",
       "email": "hello@gobuschicago.com",
@@ -376,6 +376,12 @@ section[id]{scroll-margin-top:72px}
 
 /* ================= Fleet ================= */
 .fleetsec{background:#fff}
+/* Trip options: starts in the grey of the scrolling services strip above and fades to white, no hard line */
+#fleet{background:linear-gradient(180deg,var(--paper) 0,#fff clamp(160px,16vw,260px))}
+/* "Anywhere in Chicago" starts white and fades into the page grey, so there is no hard edge under the white trip-options section */
+#where{padding-top:0;background:linear-gradient(180deg,#fff 0,var(--paper) clamp(160px,16vw,260px))}
+/* FAQ: fades in from the grey reviews section and back out to the grey footer, no hard edges */
+#faq{padding-top:0;padding-bottom:clamp(.75rem,1.5vw,1.25rem);background:linear-gradient(180deg,var(--paper) 0,#fff clamp(160px,16vw,260px),#fff calc(100% - clamp(160px,16vw,260px)),var(--paper) 100%)}
 .fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;list-style:none;margin:0;padding:0}
 .fleet>li{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:10px 10px 1.6rem;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .fleet>li:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(10,20,36,.08)}
@@ -822,6 +828,21 @@ html{background:var(--paper)}
 @media(max-width:1000px){.ev{--cols:2}}
 @media(max-width:640px){.ev{--cols:1}}
 @media(prefers-reduced-motion:reduce){.ev__card,.ev__pic img{transition:none}}
+/* Services: first 4 cards, the rest behind "See more services" */
+.js .ev:not(.is-open)>.ev__card:nth-child(n+5){display:none}
+.ev.is-open>.ev__card:nth-child(n+5){animation:evIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes evIn{from{opacity:0;transform:translateY(18px)}}
+.ev__more,.faq__more{display:none;justify-content:center;margin-top:clamp(1.6rem,3vw,2.2rem)}
+.ev__more,.js .faq__more{display:flex}
+.ev__more .btn__ic svg,.ev__more .btn:hover .btn__ic svg,.faq__more .btn__ic svg,.faq__more .btn:hover .btn__ic svg{transition:transform .3s;transform:none}
+.ev__more .btn[aria-expanded=true] .btn__ic svg,.faq__more .btn[aria-expanded=true] .btn__ic svg{transform:rotate(180deg)}
+/* FAQ: first 5 questions, the rest behind "Show more questions" */
+.js .faq__list:not(.is-open)>details:nth-of-type(n+6){display:none}
+.faq__list.is-open>details:nth-of-type(n+6){animation:evIn .5s cubic-bezier(.2,.7,.2,1) both}
+.faq__more{margin-top:0}
+.ev.no-anim>.ev__card,.faq__list.no-anim>details{animation:none!important}
+@media(prefers-reduced-motion:reduce){.faq__list.is-open>details{animation:none}}
+@media(prefers-reduced-motion:reduce){.ev.is-open>.ev__card{animation:none}}
 /* Where we drive: index list + dark destination panel */
 .wx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
 .wx__tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
@@ -1165,10 +1186,13 @@ html{background:var(--paper)}
 .wd__card .wd__list{border-top:0;padding:0 .7rem}
 .wd__cta{display:flex;justify-content:center;margin-top:clamp(1.6rem,3vw,2.2rem)}
 .wd__note{text-align:center}
+/* Note now sits above "Plan my trip" */
+.wd__note{margin-top:clamp(1.6rem,3vw,2.2rem)}
+.wd__note + .wd__cta{margin-top:1.1rem}
 
 /* Fleet: full-photo cards. Passenger count big on the photo, text over a dark gradient; "Quote this vehicle" rises in a bottom-left notch on hover */
 .fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.fc__card{position:relative;isolation:isolate;height:clamp(400px,31vw,470px);color:#fff;cursor:pointer}
+.fc__card{position:relative;isolation:isolate;height:clamp(300px,23vw,350px);color:#fff;cursor:pointer}
 .fc__media{position:absolute;inset:0;z-index:-1;border-radius:var(--r);overflow:hidden;background:var(--ink)}
 .fc__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 50%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .fc__card:hover .fc__media img{transform:scale(1.05)}
@@ -1196,7 +1220,7 @@ html{background:var(--paper)}
 .fc__cta .btn__ic{width:auto;height:auto;background:none;color:#fff}
 .fc__cta .btn__ic svg{width:20px;height:20px}
 @media(max-width:1000px){.fc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.fc{grid-template-columns:1fr}.fc__card{height:420px}}
+@media(max-width:640px){.fc{grid-template-columns:1fr}.fc__card{height:320px}}
 @media(prefers-reduced-motion:reduce){.fc__media img{transition:none}}
 /* Reviews: Chicago-at-night photo behind the section, under a dark navy overlay; text switches to light */
 .reviews{background:var(--paper)}
@@ -1252,6 +1276,12 @@ html{background:var(--paper)}
 .reviews__panel{overflow:visible}
 .reviews__panel::before,.reviews__panel::after{border-radius:inherit}
 .reviews .cx{grid-template-columns:minmax(0,1fr);min-height:0;gap:1.6rem}
+/* Reviews: more compact panel (less padding, smaller photo, tighter spacing) */
+.reviews__panel{padding:clamp(2.25rem,4vw,3.25rem) 0}
+.reviews .section-head{margin-bottom:clamp(1.4rem,2.6vw,2rem)}
+.reviews .cx{gap:1.1rem}
+.reviews .cx__pic{width:clamp(120px,10vw,150px);margin-bottom:clamp(1.1rem,1.8vw,1.5rem)}
+.reviews .cx__slide blockquote{margin-bottom:clamp(1rem,1.8vw,1.4rem)}
 .reviews .cx__stage{max-width:min(760px,62%)}
 .reviews .cx__side{order:2;max-width:min(760px,62%)}
 .reviews__trust{--nb:var(--paper);--nr:22px;position:absolute;right:0;bottom:0;z-index:3;padding:10px 0 0 10px;background:var(--nb);border-top-left-radius:calc(var(--nr) + 8px)}
@@ -1338,6 +1368,19 @@ html{background:var(--paper)}
 .ev__card:hover .ev__pic,.ev__card:focus-within .ev__pic{border-bottom-left-radius:0}
 .wd__sign{border-radius:16px 0 16px 0}
 .fc__media{border-top-right-radius:0;border-bottom-left-radius:0}
+/* Trip cards: arrow button hidden until hover, slides in from the bottom-left like the services cards; photo corner rounds while it is hidden */
+.fc__card{clip-path:inset(-4px)}
+/* Trip label (→ ONE WAY, ⇄ ROUND TRIP, 1h PER HOUR): dark glass chip so it reads at a glance on any photo */
+.fc__pax{align-self:flex-start;gap:.55rem;padding:.5rem .85rem .5rem .7rem;border-radius:14px;background:rgba(10,20,36,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.fc__pax b{font-size:clamp(1.7rem,2.4vw,2.1rem);line-height:1;color:#fff;text-shadow:none}
+.fc__pax span{font-size:.74rem;letter-spacing:.12em;line-height:1.25;color:#fff}
+@media(max-width:1280px){.fc__pax{gap:.45rem;padding:.4rem .65rem .4rem .55rem;border-radius:12px}.fc__pax b{font-size:1.4rem}.fc__pax span{font-size:.66rem;letter-spacing:.1em}}
+.fc__media{border-bottom-left-radius:var(--r);transition:border-radius .28s cubic-bezier(.2,.7,.2,1)}
+.fc__cta{transform:translate(calc(-100% - 8px),calc(100% + 8px));transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.fc__card:hover .fc__media,.fc__card:focus-within .fc__media{border-bottom-left-radius:0}
+.fc__card:hover .fc__cta,.fc__card:focus-within .fc__cta{transform:none}
+@media(hover:none){.fc__cta{transform:none}.fc__media{border-bottom-left-radius:0}}
+@media(prefers-reduced-motion:reduce){.fc__cta,.fc__media{transition:none}}
 .about__img img{border-bottom-right-radius:0}
 /* Navbar: logo left, links centred in one frosted pill (active link = white pill), CTA right */
 @media(min-width:1101px){
@@ -1561,6 +1604,8 @@ html:not(.is-loading) .hero .hq{animation:hqIn .9s .2s cubic-bezier(.2,.7,.2,1) 
 .bk .dd{position:relative}
 @media(max-width:760px){.bk .field input,.bk .field textarea,.bk .dd__btn{font-size:16px}}
 .bk{overflow:visible}
+/* Quote card on tablets and phones: stack the info panel above the calendar/form */
+@media(max-width:900px){.bk{grid-template-columns:1fr;gap:10px}.bk__main{min-height:0}}
 /* Calendars: today = solid red with white text; the date the user picks = red ring */
 .bk__days button.is-today,.dd__days button.is-today{background:var(--red);color:#fff;box-shadow:none}
 .bk__days button.is-today:hover,.dd__days button.is-today:hover:not(:disabled){background:var(--red-d);color:#fff}
@@ -1641,6 +1686,17 @@ html:not(.is-loading) .hero .hq{animation:hqIn .9s .2s cubic-bezier(.2,.7,.2,1) 
 footer .foot{background-color:#fff;background-image:radial-gradient(rgba(10,20,36,.2) 1px,transparent 1.5px);background-size:16px 16px;background-position:8px 8px}
 /* Step cards: title and description sit on a white panel so the dot grid stays behind, not under the text */
 .rt__txt{align-self:stretch;padding:.9rem 1rem;margin:0;border-radius:14px;background:#fff}
+/* Step cards: hover lift, dot grid drifts, icon turns red and tilts, number nudges out */
+@media(hover:hover){
+.rt__stop{transition:transform .4s cubic-bezier(.2,.7,.2,1),background-position .9s cubic-bezier(.2,.7,.2,1)}
+.rt__stop:hover{transform:translateY(-6px);background-position:8px -8px}
+.rt__stop{cursor:pointer}
+.rt__dot{transition:background-color .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.rt__stop:hover .rt__dot{background-color:var(--red);transform:rotate(-10deg) scale(1.08)}
+.rt__br b{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.rt__stop:hover .rt__br b{transform:translate(-2px,-2px) scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){.rt__stop,.rt__dot,.rt__br b{transition:none}.rt__stop:hover,.rt__stop:hover .rt__dot,.rt__stop:hover .rt__br b{transform:none}}
 /* Hero panel: square top corners, rounded bottom corners only (frame padding unchanged) */
 .hero__panel{border-radius:8px 8px var(--r) var(--r)}
 /* Footer: "Back to the first stop" as a dark pill with a red arrow circle */
@@ -1853,6 +1909,50 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
 .loader.grow .lz__fill{opacity:1;border-radius:inherit}
 .lz__frame{transition:left 1.5s cubic-bezier(.45,0,.15,1),top 1.5s cubic-bezier(.45,0,.15,1),width 1.5s cubic-bezier(.45,0,.15,1),height 1.5s cubic-bezier(.45,0,.15,1),border-radius 1.5s cubic-bezier(.45,0,.15,1)}
 .loader.grow .lz__shade{transition:opacity 1.5s ease}
+/* ===== Sub-pages (services / about / contact): notched page hero ===== */
+.hero--page .hero__panel{min-height:clamp(520px,74svh,760px);padding-bottom:clamp(8rem,11vw,9.5rem)}
+.hero--page + .tq + .section{padding-top:var(--sec-tight)}
+.pg__crumb{display:flex;align-items:center;gap:.6rem;margin:0 0 1.1rem;font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.pg__crumb a{color:#fff;text-decoration:none;transition:color .2s}
+.pg__crumb a:hover{color:var(--amber)}
+.pg__crumb span{color:rgba(255,255,255,.45)}
+/* Bottom-right notch: red count badge + scroll arrow side by side */
+.pg__more{display:flex;align-items:center;gap:8px}
+.pg__count{display:flex;align-items:center;gap:.6rem;margin:0;height:44px;padding:0 1rem 0 .9rem;border-radius:999px;background:var(--red);color:#fff}
+.pg__count b{font-family:var(--display);font-size:1.35rem;line-height:1;letter-spacing:-.02em}
+.pg__count span{font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.12em;line-height:1.2;text-transform:uppercase}
+@media(max-width:760px){.hero--page .hero__panel{min-height:0;padding-bottom:7rem}.hero--page .pg__more{display:none}}
+.hero--page + .section{padding-top:var(--sec)}
+.pg-about #where{background:var(--paper)}
+/* ===== Blog ===== */
+.post__card-meta{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:0 0 .55rem;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.post__card-meta span{color:var(--red)}
+.post__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:clamp(2rem,5vw,5rem);align-items:start}
+.post__body{max-width:72ch;font-size:clamp(1.02rem,1.2vw,1.1rem);line-height:1.75;color:var(--ink)}
+.post__meta{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:0 0 1.4rem;font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.post__meta span:first-child{color:var(--red)}
+.post__lead{margin:0 0 2rem;font-size:clamp(1.15rem,1.6vw,1.3rem);line-height:1.6}
+.post__body h2{margin:2.4rem 0 .8rem;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.15;letter-spacing:-.02em;scroll-margin-top:100px}
+.post__body p{margin:0 0 1.1rem}
+.post__body ul{margin:0 0 1.3rem;padding-left:1.2rem}
+.post__body li{margin:.35rem 0}
+.post__body li::marker{color:var(--red)}
+.post__body a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);transition:color .2s}
+.post__body a:hover{color:var(--red)}
+.post__side{position:sticky;top:100px;display:grid;gap:var(--gap)}
+.post__toc{padding:clamp(1.2rem,2vw,1.6rem);background:#fff;border:1px solid var(--line);border-radius:22px}
+.post__kw{margin:0 0 .8rem;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.post__kw::before{content:'\2736  '}
+.post__toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.post__toc li{counter-increment:t;border-top:1px solid var(--line)}
+.post__toc a{display:flex;gap:.7rem;padding:.6rem 0;font-size:.92rem;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none;transition:color .2s}
+.post__toc a::before{content:counter(t,decimal-leading-zero);flex:none;padding-top:.15rem;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.post__toc a:hover{color:var(--red)}
+.post__cta{padding:clamp(1.4rem,2.4vw,1.8rem);border-radius:22px;background:var(--ink);color:#fff}
+.post__cta h3{margin:0 0 .5rem;font-size:clamp(1.3rem,1.8vw,1.55rem);color:#fff}
+.post__cta p{margin:0 0 1.2rem;font-size:.93rem;color:var(--muted-d)}
+.post__cta em{font-family:var(--serif);font-weight:400;color:var(--sky-soft)}
+@media(max-width:1000px){.post__grid{grid-template-columns:1fr}.post__side{position:static}}
 </style>
 </head>
 
@@ -1947,9 +2047,11 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
             <a href="#charter"><b>Private group tours</b><span>Your own sightseeing day</span></a>
           </div>
         </li>
-        <li><a href="#about">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="about.html">About Us</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#quote">Contact</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
 
@@ -2119,8 +2221,8 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
         <ul class="wd__list"><li><a href="#quote" data-drop="Schaumburg &amp; Rosemont"><b>Schaumburg</b><span>~40 min</span><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="#quote" data-drop="Oak Brook &amp; Naperville"><b>Naperville</b><span>~35 min</span><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="#quote" data-drop="Milwaukee, WI"><b>Milwaukee</b><span>~1h 45</span><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="#quote" data-drop="Wisconsin Dells, WI"><b>Wisconsin Dells</b><span>~3h 15</span><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
       </article>
     </div>
-    <div class="wd__cta"><a class="btn btn--red" href="#quote"><span class="btn__tx">Plan my trip</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
     <p class="wd__note">Don't see your stop? We go anywhere in Chicago, just add it to your quote. Drive times are typical off-peak estimates from the Loop.</p>
+    <div class="wd__cta"><a class="btn btn--red" href="#quote"><span class="btn__tx">Plan my trip</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
   </div>
 </section>
 
@@ -2133,29 +2235,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       <p class="lead">One bus company for every kind of group trip, with a driver who knows the city. Pick your trip and we'll send a quote with the right vehicle.</p>
     </div>
 
-    <div class="ev">
-      <article class="ev__card">
-        <div class="ev__pic">
-          <span class="ev__ph"><img loading="lazy" src="https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=1600" srcset="https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=1600 1600w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=2400 2400w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=3200 3200w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=3840 3840w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 31vw" alt="Charter coach on a downtown Chicago street" width="3840" height="2560" decoding="async" style="--fp:50% 60%" /></span>
-          <p class="ev__notch"><span class="ev__say"><b><mark>Office</mark> to offsite,</b><em>right on schedule.</em></span></p>
-          <div class="ev__cta"><a class="btn btn--red" href="#quote" data-service="Corporate"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-        </div>
-        <div class="ev__body">
-          <h3>Corporate &amp; event shuttles</h3>
-          <p>Employee shuttles, conference transport, client pickups and company outings across Chicago and the suburbs.</p>
-        </div>
-      </article>
-      <article class="ev__card">
-        <div class="ev__pic">
-          <span class="ev__ph"><img loading="lazy" src="https://images.unsplash.com/photo-1587232439648-04e7feaf1777?auto=format&fit=crop&q=80&w=1600" srcset="https://images.unsplash.com/photo-1587232439648-04e7feaf1777?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1587232439648-04e7feaf1777?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1587232439648-04e7feaf1777?auto=format&fit=crop&q=80&w=1600 1600w, https://images.unsplash.com/photo-1587232439648-04e7feaf1777?auto=format&fit=crop&q=80&w=2400 2400w, https://images.unsplash.com/photo-1587232439648-04e7feaf1777?auto=format&fit=crop&q=80&w=3200 3200w, https://images.unsplash.com/photo-1587232439648-04e7feaf1777?auto=format&fit=crop&q=80&w=3840 3840w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 31vw" alt="Yellow school bus on the road" width="3840" height="2560" decoding="async" style="--fp:40% 50%" /></span>
-          <p class="ev__notch"><span class="ev__say"><b><mark>Field trips</mark> made easy,</b><em>safe and on time.</em></span></p>
-          <div class="ev__cta"><a class="btn btn--red" href="#quote" data-service="School Trips"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-        </div>
-        <div class="ev__body">
-          <h3>School &amp; student trips</h3>
-          <p>Field trips, college tours and graduation events with safe, experienced drivers and on-time pickups.</p>
-        </div>
-      </article>
+    <div class="ev" id="evGrid">
       <article class="ev__card">
         <div class="ev__pic">
           <span class="ev__ph"><img loading="lazy" src="https://images.unsplash.com/photo-1655923326999-1082b922946a?auto=format&fit=crop&q=80&w=1600" srcset="https://images.unsplash.com/photo-1655923326999-1082b922946a?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1655923326999-1082b922946a?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1655923326999-1082b922946a?auto=format&fit=crop&q=80&w=1600 1600w, https://images.unsplash.com/photo-1655923326999-1082b922946a?auto=format&fit=crop&q=80&w=2400 2400w, https://images.unsplash.com/photo-1655923326999-1082b922946a?auto=format&fit=crop&q=80&w=3200 3200w, https://images.unsplash.com/photo-1655923326999-1082b922946a?auto=format&fit=crop&q=80&w=3840 3840w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 31vw" alt="Wedding guests boarding a shuttle" width="3840" height="2560" decoding="async" style="--fp:50% 50%" /></span>
@@ -2163,8 +2243,19 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
           <div class="ev__cta"><a class="btn btn--red" href="#quote" data-service="Weddings"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
         </div>
         <div class="ev__body">
-          <h3>Wedding transportation</h3>
+          <h3>Wedding transport services</h3>
           <p>Guest shuttles between ceremony, reception and hotels, running to your schedule so nobody misses a moment.</p>
+        </div>
+      </article>
+      <article class="ev__card">
+        <div class="ev__pic">
+          <span class="ev__ph"><img loading="lazy" src="https://images.unsplash.com/photo-1611516818236-8faa056fb659?auto=format&fit=crop&q=80&w=1600" srcset="https://images.unsplash.com/photo-1611516818236-8faa056fb659?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1611516818236-8faa056fb659?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1611516818236-8faa056fb659?auto=format&fit=crop&q=80&w=1600 1600w, https://images.unsplash.com/photo-1611516818236-8faa056fb659?auto=format&fit=crop&q=80&w=2400 2400w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 31vw" alt="Large family gathered together outside a house" width="2400" height="1600" decoding="async" style="--fp:50% 35%" /></span>
+          <p class="ev__notch"><span class="ev__say"><b><mark>The whole family,</mark></b><em>together in one ride.</em></span></p>
+          <div class="ev__cta"><a class="btn btn--red" href="#quote" data-service="Family Reunions"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+        </div>
+        <div class="ev__body">
+          <h3>Family reunions</h3>
+          <p>Bring relatives from hotels, homes and the airport to the party, picnic or dinner, and everyone back again afterwards.</p>
         </div>
       </article>
       <article class="ev__card">
@@ -2174,33 +2265,23 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
           <div class="ev__cta"><a class="btn btn--red" href="#quote" data-service="Airport Transfers"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
         </div>
         <div class="ev__body">
-          <h3>O'Hare &amp; Midway airport transfers</h3>
+          <h3>Airport shuttle services</h3>
           <p>Group pickups and drop-offs at O'Hare and Midway for teams, conferences, wedding guests and tour groups.</p>
         </div>
       </article>
       <article class="ev__card">
         <div class="ev__pic">
-          <span class="ev__ph"><img loading="lazy" src="https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&q=80&w=1600" srcset="https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&q=80&w=1600 1600w, https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&q=80&w=2400 2400w, https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&q=80&w=3200 3200w, https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&q=80&w=3840 3840w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 31vw" alt="Wrigley Field, home of the Chicago Cubs" width="3840" height="2560" decoding="async" style="--fp:50% 40%" /></span>
-          <p class="ev__notch"><span class="ev__say"><b><mark>Team</mark> and gear,</b><em>game-day ready.</em></span></p>
-          <div class="ev__cta"><a class="btn btn--red" href="#quote" data-service="Sports Teams"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+          <span class="ev__ph"><img loading="lazy" src="https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=1600" srcset="https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=1600 1600w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=2400 2400w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=3200 3200w, https://images.unsplash.com/photo-1494523637905-2c470e4312d0?auto=format&fit=crop&q=80&w=3840 3840w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 31vw" alt="Charter coach on a downtown Chicago street" width="3840" height="2560" decoding="async" style="--fp:50% 60%" /></span>
+          <p class="ev__notch"><span class="ev__say"><b><mark>Office</mark> to offsite,</b><em>right on schedule.</em></span></p>
+          <div class="ev__cta"><a class="btn btn--red" href="#quote" data-service="Corporate"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
         </div>
         <div class="ev__body">
-          <h3>Sports team buses</h3>
-          <p>Team and fan travel to games, tournaments and away matches, with room for gear and a driver who plans the route.</p>
-        </div>
-      </article>
-      <article class="ev__card">
-        <div class="ev__pic">
-          <span class="ev__ph"><img loading="lazy" src="https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&q=80&w=1600" srcset="https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&q=80&w=800 800w, https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&q=80&w=1200 1200w, https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&q=80&w=1600 1600w, https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&q=80&w=2400 2400w, https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&q=80&w=3200 3200w, https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&q=80&w=3840 3840w" sizes="(max-width:640px) 92vw, (max-width:1000px) 46vw, 31vw" alt="Visitors around Cloud Gate in Millennium Park" width="3840" height="2560" decoding="async" style="--fp:50% 55%" /></span>
-          <p class="ev__notch"><span class="ev__say"><b><mark>Your stops,</mark> your pace,</b><em>no parking needed.</em></span></p>
-          <div class="ev__cta"><a class="btn btn--red" href="#quote" data-service="Group Tours"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
-        </div>
-        <div class="ev__body">
-          <h3>Private group tours</h3>
-          <p>A private bus and driver for your own Chicago sightseeing day: pick the stops, set the pace, skip the parking.</p>
+          <h3>Business &amp; corporate travel</h3>
+          <p>Employee shuttles, client pickups, offsites and company outings across Chicago and the suburbs.</p>
         </div>
       </article>
     </div>
+    <div class="ev__more"><a class="btn btn--red" href="services.html"><span class="btn__tx">See all services</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
   </div>
 </section>
 
@@ -2342,7 +2423,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
             <div class="field"><label for="pax">Passengers <i class="req" aria-hidden="true">*</i></label><input id="pax" name="pax" type="number" min="1" inputmode="numeric" placeholder="e.g. 40" required /></div>
             <div class="field"><label for="pickup">Pickup location <i class="req" aria-hidden="true">*</i></label><input id="pickup" name="pickup" placeholder="Address or airport" required /></div>
             <div class="field"><label for="drop">Drop-off location <i class="req" aria-hidden="true">*</i></label><input id="drop" name="drop" placeholder="Where to?" required /></div>
-            <div class="field dd" data-dd="list" data-options="Corporate|School Trips|Weddings|Airport Transfers|Sports Teams|Group Tours|Other"><label for="service">Service</label><button class="dd__btn" type="button" id="service" aria-haspopup="true" aria-expanded="false"><span class="dd__tx">Corporate</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="service" value="Corporate" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
+            <div class="field dd" data-dd="list" data-options="Weddings|Family Reunions|Airport Transfers|Corporate|Church Groups|Military|School Trips|Sports Teams|Group Tours|Artist &amp; Band|Resort &amp; Casino|Clubs &amp; Organizations|Conventions|Other"><label for="service">Service</label><button class="dd__btn" type="button" id="service" aria-haspopup="true" aria-expanded="false"><span class="dd__tx">Corporate</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="service" value="Corporate" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
             <div class="field dd" data-dd="list" data-options="One way|Round trip|Multi-stop / hourly"><label for="trip">Trip type</label><button class="dd__btn" type="button" id="trip" aria-haspopup="true" aria-expanded="false"><span class="dd__tx">One way</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="trip" value="One way" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
             <div class="field bk__full"><label for="notes">Anything else we should know?</label><textarea id="notes" name="notes" placeholder="Stops, return time, luggage, accessibility needs"></textarea></div>
           </div>
@@ -2414,7 +2495,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       <div class="faq__cta"><a class="btn btn--red" href="#quote"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
     </div>
 
-    <div class="faq__list rv">
+    <div class="faq__list rv" id="faqList">
       <details name="faq" open><summary><i>01</i>How much does it cost to rent a charter bus in Chicago?</summary>
         <p>Price depends on your date, how many hours you need the bus, the vehicle size and the distance. Send your trip details through our quote form and we reply with a clear, all-in price and availability.</p></details>
       <details name="faq"><summary><i>02</i>What size bus do I need for my group?</summary>
@@ -2430,6 +2511,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       <details name="faq"><summary><i>07</i>Where does the Chicago City Tour depart from?</summary>
         <p>The tour departs from Michigan Ave &amp; Monroe St, Chicago, IL 60603, in the Loop, steps from Millennium Park and the Art Institute. Tickets are booked online with QR boarding.</p></details>
     </div>
+    <div class="faq__more"><button class="btn btn--red" type="button" aria-expanded="false" aria-controls="faqList"><span class="btn__tx">Show more questions</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
   </div>
 </section>
 
@@ -2460,7 +2542,8 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
           <li><a href="#fleet">Trip options</a></li>
           <li><a href="#where">Where we drive</a></li>
           <li hidden><a href="#tour">Chicago City Tour</a></li>
-          <li><a href="#about">About us</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="blog.html">Blog &amp; guides</a></li>
           <li><a href="#faq">Common questions</a></li>
         </ul>
       </nav>
@@ -2515,6 +2598,50 @@ if('IntersectionObserver' in window){
 }
 
 // Preselect service when clicking a service's quote link
+/* Smooth height changes: "See more services", "Show more questions" and the FAQ answers slide open and closed */
+const gbEase='cubic-bezier(.2,.7,.2,1)',gbStill=matchMedia('(prefers-reduced-motion: reduce)');
+// Animate el's height across a change. apply() makes the change; undo() reverses it so a shrinking change can be shown after the slide.
+function gbSlide(el,apply,undo,dur,done){
+  const h1=el.getBoundingClientRect().height;   // read before cancelling, so a reversed slide starts where the last one was
+  if(el._gbA){el._gbA.cancel();}
+  if(gbStill.matches){apply();done&&done();return;}
+  apply();const h2=el.getBoundingClientRect().height;
+  const shrink=h2<h1;if(shrink)undo();
+  el.style.overflow='hidden';
+  const a=el._gbA=el.animate({height:[h1+'px',h2+'px']},{duration:dur,easing:gbEase});
+  const end=ok=>{if(el._gbA!==a)return;el._gbA=null;el.style.overflow='';if(shrink&&ok)apply();ok&&done&&done();};
+  a.onfinish=()=>end(true);a.oncancel=()=>end(false);
+}
+function gbMore(list,btn,more,less,top,extra){
+  btn.addEventListener('click',()=>{const o=!list.classList.contains('is-open');list.classList.toggle('no-anim',!o);
+    btn.setAttribute('aria-expanded',o);btn.querySelector('.btn__tx').textContent=o?less:more;
+    if(!o)extra&&extra();
+    const dur=o?650:500;
+    gbSlide(list,()=>list.classList.toggle('is-open',o),()=>list.classList.toggle('is-open',!o),dur);
+    // Closing: keep the button where it was clicked, so the page stays in this section while the list folds up
+    if(!o&&!gbStill.matches){const y0=btn.getBoundingClientRect().top,t0=performance.now();
+      const keep=()=>{const dy=btn.getBoundingClientRect().top-y0;
+        if(Math.abs(dy)>.5)window.scrollTo({top:scrollY+dy,behavior:'instant'});
+        if(performance.now()-t0<dur+80)requestAnimationFrame(keep);};
+      requestAnimationFrame(keep);}
+    else if(!o){const t=top.getBoundingClientRect().top;if(t<0)window.scrollTo({top:scrollY+t-90,behavior:'auto'});}
+  });
+}
+(()=>{const l=document.getElementById('faqList'),w=document.querySelector('.faq__more'),b=w&&w.querySelector('.btn');if(!l)return;
+  const qs=[...l.querySelectorAll(':scope>details')];
+  // FAQ answers: one open at a time, each slides open/closed and the answer fades in
+  const shut=d=>gbSlide(d,()=>{d.open=false},()=>{d.open=true},380);
+  qs.forEach(d=>{d.removeAttribute('name');const sm=d.querySelector('summary');
+    sm.addEventListener('click',e=>{e.preventDefault();
+      const want=!(d._want??d.open);d._want=want;
+      if(!want){shut(d);return;}
+      qs.forEach(o=>{if(o!==d&&(o._want??o.open)){o._want=false;shut(o);}});
+      gbSlide(d,()=>{d.open=true},()=>{d.open=false},420);
+      const pa=d.querySelector('p');if(pa&&!gbStill.matches)pa.animate({opacity:[0,1],transform:['translateY(-6px)','none']},{duration:420,easing:gbEase});
+    });});
+  if(!b)return;if(qs.length<=5){w.remove();return;}
+  gbMore(l,b,'Show more questions','Show fewer questions',l,()=>qs.slice(5).forEach(d=>{d._want=false;if(d._gbA)d._gbA.cancel();d.open=false;}));
+})();
 document.querySelectorAll('[data-trip]').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById('trip')?.closest('.dd');if(!d)return;d.querySelector('input[type=hidden]').value=a.dataset.trip;const t=d.querySelector('.dd__tx');t.textContent=a.dataset.trip;t.classList.remove('is-ph');}));
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById('service')?.closest('.dd');if(!d)return;d.querySelector('input[type=hidden]').value=a.dataset.service;const t=d.querySelector('.dd__tx');t.textContent=a.dataset.service;t.classList.remove('is-ph');}));
 
@@ -2557,13 +2684,12 @@ if('IntersectionObserver' in window&&!reduce){
   rv.forEach(el=>io.observe(el));
 }else rv.forEach(el=>el.classList.add('in'));
 
-// FAQ accordion: opening one closes all others
-const faqItems=document.querySelectorAll('.faq__list details');
-faqItems.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)faqItems.forEach(o=>{if(o!==d)o.open=false;});}));
+// FAQ accordion: one-open-at-a-time is handled by the smooth slide script above
 
 // Hero quote form: no past dates
 
 // Service and fleet cards: the whole card is clickable and acts like its "Request a quote" button
+document.querySelectorAll('.rt__stop').forEach(c=>c.addEventListener('click',()=>document.querySelector('.rt__cta .btn')?.click()));
 document.querySelectorAll('.ev__card,.fc__card').forEach(c=>c.addEventListener('click',e=>{const b=c.querySelector('.btn');if(b&&!e.target.closest('a,button'))b.click();}));
 document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
