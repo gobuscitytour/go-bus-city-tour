@@ -57,7 +57,7 @@
    "name": "Go Bus City Travel",
    "url": "https://www.gobuschicago.com/",
    "logo": "https://www.gobuschicago.com/assets/img/logo2.jpeg",
-   "telephone": "+1-312-555-0197",
+   "telephone": "+1-312-414-6559",
    "address": {
     "@type": "PostalAddress",
     "streetAddress": "Michigan Ave & Monroe St",
@@ -353,7 +353,7 @@ section[id]{scroll-margin-top:72px}
 .fleetsec{background:#fff}
 /* Trip options: starts in the grey of the scrolling services strip above and fades to white, no hard line */
 #fleet{background:linear-gradient(180deg,var(--paper) 0,#fff clamp(160px,16vw,260px))}
-/* "Anywhere in Chicago" starts white and fades into the page grey, so there is no hard edge under the white trip-options section */
+/* "Anywhere in Chicagoland" starts white and fades into the page grey, so there is no hard edge under the white trip-options section */
 #where{padding-top:0;background:linear-gradient(180deg,#fff 0,var(--paper) clamp(160px,16vw,260px))}
 /* FAQ: fades in from the grey reviews section and back out to the grey footer, no hard edges */
 #faq{padding-top:0;padding-bottom:clamp(.75rem,1.5vw,1.25rem);background:linear-gradient(180deg,var(--paper) 0,#fff clamp(160px,16vw,260px),#fff calc(100% - clamp(160px,16vw,260px)),var(--paper) 100%)}
@@ -1884,6 +1884,56 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
 .loader.grow .lz__fill{opacity:1;border-radius:inherit}
 .lz__frame{transition:left 1.5s cubic-bezier(.45,0,.15,1),top 1.5s cubic-bezier(.45,0,.15,1),width 1.5s cubic-bezier(.45,0,.15,1),height 1.5s cubic-bezier(.45,0,.15,1),border-radius 1.5s cubic-bezier(.45,0,.15,1)}
 .loader.grow .lz__shade{transition:opacity 1.5s ease}
+/* Where: the Chicagoland counties we cover */
+.wd__area{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1rem;margin-top:clamp(1.6rem,3vw,2.2rem)}
+.wd__area p{margin:0;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.wd__area p::before{content:'\2736  '}
+.wd__area ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;list-style:none;margin:0;padding:0}
+.wd__area li{padding:.45rem .95rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.86rem;font-weight:600;color:var(--ink)}
+.wd__area + .wd__note{margin-top:1rem}
+/* Calendar quote form: trip type buttons above the steps */
+.bk__type{margin:0 0 1.4rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+.bk__trips{max-width:460px;margin:0}
+.bk__hint{margin:.6rem 0 0;font-size:.9rem;color:var(--muted)}
+.bk__grid>[hidden]{display:none}
+.bk__grid .field.is-new{animation:hqField .35s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.bk__grid .field.is-new{animation:none}}
+/* Location search (pickup / drop-off): suggestions + map preview, OpenStreetMap data via Photon */
+.field:has(>input[data-loc]){position:relative}
+.loc__pop{width:max(100%,300px);padding:.45rem}
+.loc__pop.is-right{left:auto;right:0}
+.loc__map{position:relative;height:130px;margin-bottom:.4rem;border-radius:11px;overflow:hidden;background:var(--paper-2)}
+.loc__map[hidden]{display:none}
+.loc__map iframe{position:absolute;left:0;top:-60px;display:block;width:100%;height:250px;border:0;pointer-events:none}
+.loc__map::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+.loc__list{max-height:250px}
+.loc__list button{display:flex;align-items:flex-start;gap:.6rem;width:100%;white-space:normal}
+.loc__list button.is-act{background:var(--paper)}
+.loc__list svg{flex:none;width:16px;height:16px;margin-top:.15rem;color:var(--red)}
+.loc__list b{display:block;font-weight:600;font-size:.88rem;line-height:1.3}
+.loc__list small{display:block;margin-top:.1rem;font-size:.76rem;color:var(--muted);line-height:1.3}
+.loc__msg{margin:0;padding:.6rem .75rem;font-size:.84rem;color:var(--muted)}
+.loc__head{margin:.2rem .75rem .35rem;font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.loc__foot{margin:.35rem .75rem .15rem;font-size:.66rem;color:var(--muted)}
+.loc__foot a{color:inherit}
+/* Hero quote card: trip type buttons (one way / round trip / hourly) */
+.hq__trips{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 1rem;padding:4px;border-radius:999px;background:rgba(10,20,36,.07)}
+.hq__trip{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:40px;padding:0 .6rem;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:.88rem;font-weight:700;letter-spacing:-.01em;cursor:pointer;transition:background .25s cubic-bezier(.2,.7,.2,1),color .25s}
+.hq__trip svg{flex:none;width:16px;height:16px}
+.hq__trip:hover{background:rgba(255,255,255,.75)}
+.hq__trip[aria-checked=true]{background:var(--ink);color:#fff}
+.hq__trip:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hq__opt{font-size:.72rem;font-weight:500;color:var(--muted)}
+.hero .hq__grid>[hidden]{display:none}
+.hero .hq__grid .field.is-new{animation:hqField .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes hqField{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.hero .hq__lead{min-height:1.4em}
+.hero .hq__grid .field:has(#hq-phone){grid-column:auto}
+.hero .hq__send{grid-column:auto;margin-top:0;align-self:end}
+@media(min-width:1101px){.hero .hq__grid{row-gap:.75rem}.hero__panel{min-height:max(calc(100svh - .4rem),880px)}.hero .hq{top:max(98px,calc(50% - 300px));transform:none}}
+.hq__trip span{white-space:nowrap}
+@media(max-width:440px){.hero .hq__send{grid-column:1/-1}.hq__trip{gap:.3rem;padding:0 .35rem;font-size:.8rem}.hq__trip svg{width:14px;height:14px}}
+@media(prefers-reduced-motion:reduce){.hero .hq__grid .field.is-new{animation:none}}
 /* ===== Sub-pages (services / about / contact): notched page hero ===== */
 .hero--page .hero__panel{min-height:clamp(520px,74svh,760px);padding-bottom:clamp(8rem,11vw,9.5rem)}
 .hero--page + .tq + .section{padding-top:var(--sec-tight)}
@@ -2081,15 +2131,17 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Chicago &amp; suburbs (Central Time)</li>
         </ul>
         <p class="bk__desc">Tell us when and where your group is travelling. We'll match the right coach and driver and send one clear price.</p>
-        <div class="bk__contact"><small>Prefer to talk it through?</small><a href="tel:+13125550197">(312) 555-0197</a><a href="mailto:hello@gobuschicago.com">hello@gobuschicago.com</a></div>
+        <div class="bk__contact"><small>Prefer to talk it through?</small><a href="tel:+13124146559">(312) 414-6559</a><a href="mailto:hello@gobuschicago.com">hello@gobuschicago.com</a></div>
       </aside>
 
       <form class="bk__main form" data-form novalidate>
         <input type="hidden" id="date" name="date" required />
         <input type="hidden" id="time" name="time" required />
+        <input type="hidden" name="trip" value="One way" />
+        <div class="bk__type"><div class="hq__trips bk__trips" data-hint="bkHint" role="radiogroup" aria-label="Trip type"><button type="button" class="hq__trip" role="radio" data-trip-type="oneway" data-value="One way" aria-checked="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>One way</span></button><button type="button" class="hq__trip" role="radio" data-trip-type="roundtrip" data-value="Round trip" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span>Round trip</span></button><button type="button" class="hq__trip" role="radio" data-trip-type="hourly" data-value="Hourly" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Hourly</span></button></div><p class="bk__hint" id="bkHint" aria-live="polite">One way: a single ride from your pickup to your drop-off.</p></div>
 
         <div class="bk__step" data-step="1">
-          <h3 class="bk__h">Select your trip date &amp; pickup time</h3>
+          <h3 class="bk__h"><span data-l data-oneway="Select your trip date &amp; pickup time" data-roundtrip="Select your departure date &amp; pickup time" data-hourly="Select your date &amp; start time">Select your trip date &amp; pickup time</span></h3>
           <div class="bk__pick">
             <div class="bk__cal">
               <div class="bk__month">
@@ -2116,11 +2168,14 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
             <div class="field"><label for="email">Email <i class="req" aria-hidden="true">*</i></label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></div>
             <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(312) 000-0000" /></div>
             <div class="field"><label for="pax">Passengers <i class="req" aria-hidden="true">*</i></label><input id="pax" name="pax" type="number" min="1" inputmode="numeric" placeholder="e.g. 40" required /></div>
-            <div class="field"><label for="pickup">Pickup location <i class="req" aria-hidden="true">*</i></label><input id="pickup" name="pickup" placeholder="Address or airport" required /></div>
-            <div class="field"><label for="drop">Drop-off location <i class="req" aria-hidden="true">*</i></label><input id="drop" name="drop" placeholder="Where to?" required /></div>
+            <div class="field"><label for="pickup"><span data-l data-oneway="Pickup location" data-hourly="Start location">Pickup location</span> <i class="req" aria-hidden="true">*</i></label><input id="pickup" data-loc autocomplete="off" name="pickup" placeholder="Search an address or place" required /></div>
+            <div class="field" data-show="oneway roundtrip"><label for="drop"><span data-l data-oneway="Drop-off location" data-roundtrip="Destination">Drop-off location</span> <i class="req" aria-hidden="true">*</i></label><input id="drop" data-loc autocomplete="off" name="drop" placeholder="Search where you're going" required /></div>
+            <div class="field dd" data-dd="list" data-options="2 hours|3 hours|4 hours|5 hours|6 hours|8 hours|10 hours|12 hours|Not sure yet" data-required data-show="hourly"><label for="bk-hours">Hours needed <i class="req" aria-hidden="true">*</i></label><button class="dd__btn" type="button" id="bk-hours" aria-haspopup="true" aria-expanded="false"><span class="dd__tx is-ph">Select hours</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="hours" value="" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
+            <div class="field dd" data-dd="date" data-required data-show="roundtrip"><label for="bk-rdate">Return date <i class="req" aria-hidden="true">*</i></label><button class="dd__btn" type="button" id="bk-rdate" aria-haspopup="true" aria-expanded="false"><span class="dd__tx is-ph">Select a date</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="return_date" value="" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
+            <div class="field dd" data-dd="time" data-required data-show="roundtrip"><label for="bk-rtime">Return pickup time <i class="req" aria-hidden="true">*</i></label><button class="dd__btn" type="button" id="bk-rtime" aria-haspopup="true" aria-expanded="false"><span class="dd__tx">5:00 PM</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="return_time" value="17:00" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
+            <div class="field"><label for="bk-stops"><span data-l data-oneway="Stops along the way" data-hourly="Planned stops">Stops along the way</span> <small class="hq__opt">optional</small></label><input id="bk-stops" name="stops" data-stops data-ph-oneway="e.g. pick up at a hotel first" data-ph-roundtrip="Any stops out or back" data-ph-hourly="List your stops in order" placeholder="e.g. pick up at a hotel first" /></div>
             <div class="field dd" data-dd="list" data-options="Weddings|Family Reunions|Airport Transfers|Corporate|Church Groups|Military|School Trips|Sports Teams|Group Tours|Artist &amp; Band|Resort &amp; Casino|Clubs &amp; Organizations|Conventions|Other"><label for="service">Service</label><button class="dd__btn" type="button" id="service" aria-haspopup="true" aria-expanded="false"><span class="dd__tx">Corporate</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="service" value="Corporate" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
-            <div class="field dd" data-dd="list" data-options="One way|Round trip|Multi-stop / hourly"><label for="trip">Trip type</label><button class="dd__btn" type="button" id="trip" aria-haspopup="true" aria-expanded="false"><span class="dd__tx">One way</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="trip" value="One way" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
-            <div class="field bk__full"><label for="notes">Anything else we should know?</label><textarea id="notes" name="notes" placeholder="Stops, return time, luggage, accessibility needs"></textarea></div>
+            <div class="field bk__full"><label for="notes">Anything else we should know?</label><textarea id="notes" name="notes" placeholder="Luggage, accessibility needs, anything else"></textarea></div>
           </div>
           <div class="bk__submit"><button class="btn btn--red" type="submit"><span class="btn__tx">Request my free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><small class="fine">No obligation. We reply with pricing and availability.</small></div>
           <div class="form__ok" role="status">Thanks. We received your request and will reply with a quote soon.</div>
@@ -2213,7 +2268,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       <div class="foot__col">
         <h3>Get in touch</h3>
         <address>
-          <a href="tel:+13125550197">(312) 555-0197</a>
+          <a href="tel:+13124146559">(312) 414-6559</a>
           <a href="mailto:hello@gobuschicago.com">hello@gobuschicago.com</a>
           <span>Michigan Ave &amp; Monroe St<br />Chicago, IL 60603</span>
         </address>
@@ -2305,7 +2360,82 @@ function gbMore(list,btn,more,less,top,extra){
   if(!b)return;if(qs.length<=5){w.remove();return;}
   gbMore(l,b,'Show more questions','Show fewer questions',l,()=>qs.slice(5).forEach(d=>{d._want=false;if(d._gbA)d._gbA.cancel();d.open=false;}));
 })();
-document.querySelectorAll('[data-trip]').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById('trip')?.closest('.dd');if(!d)return;d.querySelector('input[type=hidden]').value=a.dataset.trip;const t=d.querySelector('.dd__tx');t.textContent=a.dataset.trip;t.classList.remove('is-ph');}));
+/* Location search: type an address or place, pick it from the list; the map shows the highlighted result */
+(()=>{const ins=[...document.querySelectorAll('input[data-loc]')];if(!ins.length)return;
+const BOX=[-88.71,41.19,-87.52,42.50],inArea=(la,lo)=>lo>=BOX[0]&&lo<=BOX[2]&&la>=BOX[1]&&la<=BOX[3];
+const API='https://photon.komoot.io/api/',REV='https://photon.komoot.io/reverse',C={lat:41.8781,lon:-87.6298};
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const GPS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>';
+const QUICK=[["O'Hare International Airport (ORD)",'Chicago, IL',41.9786,-87.9048],['Chicago Midway International Airport (MDW)','Chicago, IL',41.7868,-87.7522],['McCormick Place','2301 S Lake Shore Dr, Chicago, IL',41.8517,-87.6157],['Chicago Union Station','225 S Canal St, Chicago, IL',41.8787,-87.6403],['Navy Pier','600 E Grand Ave, Chicago, IL',41.8917,-87.6086]];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const parse=f=>{const a=f.properties,[lon,lat]=f.geometry.coordinates,st=[a.housenumber,a.street].filter(Boolean).join(' ');
+  const title=a.name||st||a.city||'';const sub=[a.name&&st?st:'',a.name!==a.city?a.city:'',a.state,a.postcode].filter(Boolean).join(', ');return{title,sub,lat,lon};};
+let n=0;
+ins.forEach(inp=>{const fld=inp.closest('.field'),id='loc'+(++n);
+  const pop=document.createElement('div');pop.className='dd__pop loc__pop';pop.hidden=true;pop.setAttribute('data-lenis-prevent','');
+  pop.innerHTML='<div class="loc__map" hidden><iframe title="Map of the highlighted place" loading="lazy" tabindex="-1"></iframe></div><div class="dd__list loc__list" role="listbox" id="'+id+'"></div><p class="loc__foot">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>';
+  fld.appendChild(pop);
+  const list=pop.querySelector('.loc__list'),map=pop.querySelector('.loc__map'),ifr=map.querySelector('iframe');
+  const coords=document.createElement('input');coords.type='hidden';coords.name=inp.name+'_coords';fld.appendChild(coords);
+  inp.setAttribute('role','combobox');inp.setAttribute('aria-autocomplete','list');inp.setAttribute('aria-expanded','false');inp.setAttribute('aria-controls',id);
+  let items=[],act=-1,ctl,tq,tm,shownMap='';
+  const showMap=it=>{clearTimeout(tm);if(!it||it.lat==null){map.hidden=true;return;}map.hidden=false;
+    const k=it.lat.toFixed(5)+','+it.lon.toFixed(5);if(k===shownMap)return;
+    tm=setTimeout(()=>{shownMap=k;const d=.012,e=.02;ifr.src='https://www.openstreetmap.org/export/embed.html?bbox='+(it.lon-e)+','+(it.lat-d)+','+(it.lon+e)+','+(it.lat+d)+'&layer=mapnik&marker='+it.lat+','+it.lon;},220);};
+  const setAct=i=>{act=i;[...list.querySelectorAll('button')].forEach((b,j)=>{const on=j===i;b.classList.toggle('is-act',on);b.setAttribute('aria-selected',on);if(on){b.scrollIntoView({block:'nearest'});inp.setAttribute('aria-activedescendant',b.id);}});showMap(items[i]);};
+  const render=(arr,head,msg)=>{items=arr;act=-1;
+    list.innerHTML=(head?'<p class="loc__head">'+head+'</p>':'')+(msg?'<p class="loc__msg">'+msg+'</p>':'')+arr.map((it,i)=>'<button type="button" role="option" id="'+id+'o'+i+'">'+(it.gps?GPS:PIN)+'<span><b>'+esc(it.title)+'</b>'+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</span></button>').join('');
+    [...list.querySelectorAll('button')].forEach((b,i)=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>choose(i));b.addEventListener('mouseenter',()=>setAct(i));});
+    if(arr.length&&arr[0].lat!=null)setAct(0);else{map.hidden=true;}};
+  const open=()=>{if(!pop.hidden)return;document.querySelectorAll('.loc__pop').forEach(p=>{if(p!==pop)p.hidden=true});pop.hidden=false;inp.setAttribute('aria-expanded','true');
+    const r=fld.getBoundingClientRect();pop.classList.toggle('is-right',r.left+Math.max(r.width,300)>innerWidth-8);};
+  const close=()=>{pop.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');};
+  const quick=()=>render([{title:'Use my current location',sub:'Find where you are now',gps:true}].concat(QUICK.map(([t,s,la,lo])=>({title:t,sub:s,lat:la,lon:lo}))),'Popular pickups');
+  const choose=i=>{const it=items[i];if(!it)return;
+    if(it.gps){if(!navigator.geolocation){render([],'', 'Location is not available on this device.');return;}
+      render([],'','Finding your location…');
+      navigator.geolocation.getCurrentPosition(async p=>{const la=p.coords.latitude,lo=p.coords.longitude;if(!inArea(la,lo)){render([],'','You seem to be outside our Chicagoland service area. Type your pickup address instead.');return;}let v={title:'Current location',sub:'',lat:la,lon:lo};
+        try{const r=await fetch(REV+'?lat='+la+'&lon='+lo+'&lang=en');const j=await r.json();if(j.features&&j.features[0])v=parse(j.features[0]);}catch(e){}
+        items=[v];choose(0);},()=>render([],'','We could not get your location. Type the address instead.'),{timeout:10000});return;}
+    inp.value=it.sub?it.title+', '+it.sub.split(', ').filter(x=>x!==it.title).slice(0,2).join(', '):it.title;
+    coords.value=it.lat!=null?it.lat.toFixed(6)+','+it.lon.toFixed(6):'';close();inp.dispatchEvent(new Event('change',{bubbles:true}));};
+  const search=q=>{clearTimeout(tq);if(ctl)ctl.abort();if(q.length<3){quick();return;}
+    tq=setTimeout(async()=>{ctl=new AbortController();render([],'','Searching…');
+      try{const r=await fetch(API+'?q='+encodeURIComponent(q)+'&limit=6&lang=en&lat='+C.lat+'&lon='+C.lon+'&location_bias_scale=0.6&bbox='+BOX.join(','),{signal:ctl.signal});
+        const j=await r.json(),seen=new Set(),arr=[];(j.features||[]).map(parse).forEach(it=>{const k=it.title+'|'+it.sub;if(it.title&&!seen.has(k)){seen.add(k);arr.push(it);}});
+        arr.length?render(arr):render([],'','No matches in our Chicagoland service area. Check the spelling, or enter the full address.');}
+      catch(e){if(e.name!=='AbortError')render([],'','Search is not available right now. Type the full address.');}},260);};
+  inp.addEventListener('focus',()=>{open();search(inp.value.trim());});
+  inp.addEventListener('input',()=>{coords.value='';open();search(inp.value.trim());});
+  inp.addEventListener('keydown',e=>{if(pop.hidden&&(e.key==='ArrowDown')){open();search(inp.value.trim());return;}
+    if(pop.hidden)return;
+    if(e.key==='ArrowDown'){e.preventDefault();if(items.length)setAct((act+1)%items.length);}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(items.length)setAct((act-1+items.length)%items.length);}
+    else if(e.key==='Enter'&&act>-1){e.preventDefault();choose(act);}
+    else if(e.key==='Escape'||e.key==='Tab')close();});
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(!fld.contains(document.activeElement))close();},120));
+});
+document.addEventListener('click',e=>{document.querySelectorAll('.loc__pop').forEach(p=>{if(!p.parentElement.contains(e.target)){p.hidden=true;const i=p.parentElement.querySelector('input[data-loc]');i&&i.setAttribute('aria-expanded','false');}});});
+})();
+/* Quote forms: One way / Round trip / Hourly buttons show the fields each trip needs */
+document.querySelectorAll('.hq__trips').forEach(g=>{const f=g.closest('form');
+const bs=[...g.querySelectorAll('.hq__trip')],trip=f.querySelector('input[name=trip]'),hint=document.getElementById(g.dataset.hint);
+const tips={oneway:'One way: a single ride from your pickup to your drop-off.',roundtrip:'Round trip: we take your group there and bring everyone back.',hourly:'Hourly: the bus and driver stay with your group for the hours you book.'};
+const pick=(b,focus)=>{const k=b.dataset.tripType;trip.value=b.dataset.value;if(hint)hint.textContent=tips[k];
+  bs.forEach(x=>{const on=x===b;x.setAttribute('aria-checked',on);x.tabIndex=on?0:-1;});
+  f.querySelectorAll('[data-show]').forEach(el=>{const on=el.dataset.show.split(' ').includes(k),was=!el.hidden;el.hidden=!on;
+    el.querySelectorAll('input:not([type=hidden])').forEach(i=>i.disabled=!on);
+    if(el.matches('.dd')){if(on){el.setAttribute('data-required','')}else{el.removeAttribute('data-required');el.classList.remove('is-err')}}
+    if(!on)el.classList.remove('is-bad');
+    if(on&&!was){el.classList.remove('is-new');void el.offsetWidth;el.classList.add('is-new');}});
+  f.querySelectorAll('[data-l]').forEach(l=>l.textContent=l.dataset[k]||l.dataset.oneway);
+  f.querySelectorAll('[data-stops]').forEach(st=>st.placeholder=st.dataset['ph'+k[0].toUpperCase()+k.slice(1)]||'');
+  if(focus)b.focus();};
+g._pick=pick;
+bs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));
+  b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();pick(bs[(i+d+bs.length)%bs.length],true);});});
+pick(bs[0]);});
+document.querySelectorAll('[data-trip]').forEach(a=>a.addEventListener('click',()=>{const g=document.querySelector('.bk__trips');if(!g||!g._pick)return;const k=/round/i.test(a.dataset.trip)?'roundtrip':/hour/i.test(a.dataset.trip)?'hourly':'oneway';g._pick(g.querySelector('[data-trip-type="'+k+'"]'));}));
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById('service')?.closest('.dd');if(!d)return;d.querySelector('input[type=hidden]').value=a.dataset.service;const t=d.querySelector('.dd__tx');t.textContent=a.dataset.service;t.classList.remove('is-ph');}));
 
 // Forms show a confirmation only. TODO: connect to your backend / email service.
@@ -2415,7 +2545,7 @@ function go2(){dIn.value=iso(sel);tIn.value=time;when.hidden=false;when.querySel
   st1.hidden=true;st2.hidden=false;setTimeout(()=>form.querySelector('#name').focus({preventScroll:true}),50);}
 bk.querySelector('.bk__back').addEventListener('click',()=>{st2.hidden=true;st1.hidden=false;});
 bk.querySelectorAll('.bk__nav').forEach(b=>b.addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+ +b.dataset.m,1);cal();}));
-form.addEventListener('submit',e=>{let ok=true;form.querySelectorAll('[data-step="2"] [required]').forEach(f=>{const bad=!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value));f.closest('.field').classList.toggle('is-bad',bad);if(bad&&ok){ok=false;f.focus();}});
+form.addEventListener('submit',e=>{let ok=true;form.querySelectorAll('[data-step="2"] [required]:not(:disabled)').forEach(f=>{const bad=!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value));f.closest('.field').classList.toggle('is-bad',bad);if(bad&&ok){ok=false;f.focus();}});
   if(!ok){e.preventDefault();e.stopImmediatePropagation();}},true);
 cal();})();
 </script>

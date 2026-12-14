@@ -100,7 +100,7 @@ def strip(names, href):
 '''
 
 BUSINESS = {"@type": "LocalBusiness", "@id": f"{BASE}/#business", "name": "Go Bus City Travel", "url": f"{BASE}/",
-            "logo": f"{BASE}/assets/img/logo2.jpeg", "telephone": "+1-312-555-0197",
+            "logo": f"{BASE}/assets/img/logo2.jpeg", "telephone": "+1-312-414-6559",
             "address": {"@type": "PostalAddress", "streetAddress": "Michigan Ave & Monroe St", "addressLocality": "Chicago", "addressRegion": "IL", "postalCode": "60603", "addressCountry": "US"}}
 def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
@@ -174,8 +174,8 @@ where = sec('<section class="section" id="where"')
 reviews = sec('<section class="section section--join reviews"')
 home_strip = sec('<section class="tq"')
 build('about.html', '/about', 'About Us: Chicago Charter Bus Company',
-      'Go Bus City Travel is a Chicago charter bus company: professional drivers, modern coaches and one clear price for group trips anywhere in Chicago.',
-      [hero(['About us'], "Chicago's group <em>bus team.</em>", 'Professional drivers, modern coaches and one clear price for every group trip across Chicago.', '✶', 'Door to door<br>in Chicago', 'about', 'Scroll to about us'),
+      'Go Bus City Travel is a Chicago charter bus company: professional drivers, modern coaches and one clear price for group trips across Chicagoland.',
+      [hero(['About us'], "Chicago's group <em>bus team.</em>", 'Professional drivers, modern coaches and one clear price for every group trip across Chicago and the suburbs.', '✶', 'Door to door<br>Chicagoland', 'about', 'Scroll to about us'),
        '<!-- ================= Services line (scroll-driven marquee) ================= -->\n' + home_strip, about, where, reviews],
       [crumbs_ld([('Home', '/'), ('About us', '/about')]),
        {"@type": "AboutPage", "url": f"{BASE}/about", "name": "About Go Bus City Travel", "about": {"@id": f"{BASE}/#business"}}],
