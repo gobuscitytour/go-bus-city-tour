@@ -134,7 +134,7 @@ def build(out, path, title, desc, parts, ld, body_class='', og_type='website', i
     def fix(m):
         t = m.group(1)
         if t in ids and t != 'home': return m.group(0)
-        go = {'home': 'index.html', 'quote': 'contact.html', 'about': 'about.html', 'charter': 'services.html'}
+        go = {'home': 'index.html', 'quote': 'index.html#quote', 'about': 'about.html', 'charter': 'services.html'}
         return 'href="' + go.get(t, 'index.html#' + t) + '"'
     s = re.sub(r'href="#([^"]+)"', fix, s)
     if current:
@@ -182,12 +182,51 @@ build('about.html', '/about', 'About Us: Chicago Charter Bus Company',
       body_class='pg-about', current='about.html')
 
 faq = sec('<section class="section bg-white" id="faq"')
-build('contact.html', '/contact', 'Contact & Free Charter Bus Quote',
-      'Request a free charter bus quote in Chicago. Pick your date and pickup time, tell us about your group, and we reply with one clear price.',
-      [hero(['Contact'], 'Get a <em>free quote</em> for your trip.', "Tell us where and when you're going. We reply with one clear price, no surprises.", 'Free', 'No-obligation<br>quote', 'quote', 'Scroll to the quote form'),
-       quote.replace('class="section section--join" id="quote"', 'class="section" id="quote"', 1), ride, faq],
+WA = 'https://wa.me/13124146559?text=Hi%20GoBus%2C%20I%20have%20a%20question%20about%20a%20charter%20bus.'
+WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.84zm4.5-6.13c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg>'
+ICO = lambda d: '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg></i>'
+contact_sec = f'''<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="bk__head rv">
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact-title">Talk to the <em class="nl">GoBus team.</em></h2>
+      <p class="lead">Message us on WhatsApp, send an email or leave a note below. We're happy to help with any question about your trip.</p>
+    </div>
+    <div class="ct rv">
+      <aside class="ct__info" aria-label="Contact details">
+        <span class="bk__logo"><svg class="logo" viewBox="0 0 558 190" aria-hidden="true"><use href="#gbLogo"/></svg></span>
+        <h3>Questions? <em>Just ask.</em></h3>
+        <p>The fastest way to reach us is WhatsApp. Tap the button and your chat opens in the app.</p>
+        <a class="ct__wa" href="{WA}" target="_blank" rel="noopener">{WA_ICON}<span><b>Chat on WhatsApp</b><small>Opens the WhatsApp app</small></span><span class="ct__go" aria-hidden="true">{ARROW}</span></a>
+        <ul class="ct__list">
+          <li><a class="ct__row" href="mailto:hello@gobuschicago.com">{ICO('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')}<span><small>Email</small><b>hello@gobuschicago.com</b></span></a></li>
+          <li><span class="ct__row">{ICO('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}<span><small>Service area</small><b>Chicago, Chicagoland &amp; suburbs</b></span></span></li>
+        </ul>
+      </aside>
+      <form class="ct__form form" data-form novalidate aria-labelledby="ct-form-title">
+        <h3 id="ct-form-title">Send us a message</h3>
+        <p>Fill in your details and we'll get back to you by email or phone.</p>
+        <div class="ct__grid">
+          <div class="field"><label for="ct-name">Full name <i class="req" aria-hidden="true">*</i></label><input id="ct-name" name="name" autocomplete="name" placeholder="e.g. Jordan Lee" required /></div>
+          <div class="field"><label for="ct-email">Email <i class="req" aria-hidden="true">*</i></label><input id="ct-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></div>
+          <div class="field"><label for="ct-phone">Phone</label><input id="ct-phone" name="phone" type="tel" autocomplete="tel" placeholder="(312) 000-0000" /></div>
+          <div class="field"><label for="ct-subject">Subject</label><input id="ct-subject" name="subject" placeholder="e.g. Question about a trip" /></div>
+          <div class="field ct__full"><label for="ct-msg">Message <i class="req" aria-hidden="true">*</i></label><textarea id="ct-msg" name="message" placeholder="How can we help?" required></textarea></div>
+        </div>
+        <div class="ct__send"><button class="btn btn--red" type="submit"><span class="btn__tx">Send message</span><span class="btn__ic" aria-hidden="true">{ARROW}</span></button><small>Need a price? <a href="#quote">Request a free quote</a>.</small></div>
+        <div class="form__ok" role="status">Thanks for your message. We'll get back to you soon.</div>
+      </form>
+    </div>
+  </div>
+</section>'''
+build('contact.html', '/contact', 'Contact Us',
+      'Contact Go Bus City Travel: chat on WhatsApp, email us or send a message. Charter bus service across Chicago and the suburbs.',
+      [hero(['Contact'], 'Talk to us, <em>we\'re here.</em>', 'WhatsApp, email or send a message. Real people who know Chicago, ready to help with your trip.', 'Hi!', 'Say<br>hello', 'contact', 'Scroll to contact details'),
+       contact_sec, faq],
       [crumbs_ld([('Home', '/'), ('Contact', '/contact')]),
-       {"@type": "ContactPage", "url": f"{BASE}/contact", "name": "Contact Go Bus City Travel", "about": {"@id": f"{BASE}/#business"}}],
+       {"@type": "ContactPage", "url": f"{BASE}/contact", "name": "Contact Go Bus City Travel", "about": {"@id": f"{BASE}/#business"},
+        "mainEntity": {"@type": "Organization", "@id": f"{BASE}/#business", "contactPoint": [
+            {"@type": "ContactPoint", "telephone": "+1-312-414-6559", "contactType": "customer service", "areaServed": "US-IL", "availableLanguage": "English"}]}}],
       body_class='pg-contact', current='contact.html')
 
 # ================= 4. Blog =================
@@ -232,7 +271,7 @@ for k, p in enumerate(POSTS):
     </article>
     <aside class="post__side" aria-label="In this guide">
       <nav class="post__toc" aria-label="Table of contents"><p class="post__kw">In this guide</p><ol>{toc}</ol></nav>
-      <div class="post__cta"><h3>Planning a <em>group trip?</em></h3><p>Tell us the date, route and group size. We reply with one clear price.</p><a class="btn btn--red" href="contact.html"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true">{ARROW}</span></a></div>
+      <div class="post__cta"><h3>Planning a <em>group trip?</em></h3><p>Tell us the date, route and group size. We reply with one clear price.</p><a class="btn btn--red" href="index.html#quote"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true">{ARROW}</span></a></div>
     </aside>
   </div>
 </section>'''
@@ -269,13 +308,13 @@ build('404.html', '/404', 'Page Not Found', 'This page does not exist. Find char
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center">
     <a class="btn btn--red" href="index.html"><span class="btn__tx">Back to home</span><span class="btn__ic" aria-hidden="true">''' + ARROW + '''</span></a>
     <a class="btn btn--ink" href="services.html"><span class="btn__tx">See all services</span><span class="btn__ic" aria-hidden="true">''' + ARROW + '''</span></a>
-    <a class="btn btn--line" href="contact.html"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true">''' + ARROW + '''</span></a>
+    <a class="btn btn--line" href="index.html#quote"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true">''' + ARROW + '''</span></a>
   </div>
 </section>'''],
       [], robots='noindex, follow', depth='abs')
 
 # ================= 6. robots.txt + sitemap.xml =================
-urls = [('/', '1.0', 'weekly'), ('/services', '0.9', 'monthly'), ('/contact', '0.9', 'monthly'), ('/about', '0.7', 'monthly'), ('/blog', '0.8', 'weekly')]
+urls = [('/', '1.0', 'weekly'), ('/services', '0.9', 'monthly'), ('/contact', '0.7', 'monthly'), ('/about', '0.7', 'monthly'), ('/blog', '0.8', 'weekly')]
 urls += [(f'/blog/{p["slug"]}', '0.7', 'monthly') for p in POSTS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += ''.join(f'  <url><loc>{BASE}{u if u != "/" else "/"}</loc><lastmod>{DATE}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n' for u, pr, f in urls)

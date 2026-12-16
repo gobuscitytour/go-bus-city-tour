@@ -1934,6 +1934,51 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
 .hq__trip span{white-space:nowrap}
 @media(max-width:440px){.hero .hq__send{grid-column:1/-1}.hq__trip{gap:.3rem;padding:0 .35rem;font-size:.8rem}.hq__trip svg{width:14px;height:14px}}
 @media(prefers-reduced-motion:reduce){.hero .hq__grid .field.is-new{animation:none}}
+/* ===== Contact page: simple contact card (WhatsApp, call, email + message form) ===== */
+.ct{display:grid;grid-template-columns:minmax(360px,.42fr) 1fr;gap:10px;max-width:1120px;margin:0 auto;padding:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 60px rgba(10,20,36,.07)}
+.ct__info{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:1.1rem;padding:clamp(1.5rem,3vw,2.2rem);border-radius:calc(var(--r) - 10px);color:#fff;background:var(--ink)}
+.ct__info::before{content:'';position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1742234574058-56ed4c02fc35?auto=format&fit=crop&w=900&q=70') center 60%/cover no-repeat}
+.ct__info::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,36,.9) 0%,rgba(10,20,36,.8) 55%,rgba(10,20,36,.94) 100%)}
+.ct__info h3{margin:0;font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.1;color:#fff}
+.ct__info h3 em{font-family:var(--serif);font-weight:400;color:var(--sky-soft)}
+.ct__info>p{margin:0;font-size:.95rem;color:var(--muted-d)}
+.ct__wa{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.1rem;border-radius:18px;background:#25D366;color:var(--ink);text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .2s}
+.ct__wa:hover{transform:translateY(-2px);background:#33DE75}
+.ct__wa svg{flex:none;width:30px;height:30px}
+.ct__wa b{display:block;font-family:var(--display);font-size:1.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.ct__wa small{display:block;font-size:.8rem;font-weight:500;opacity:.8}
+.ct__wa .ct__go{flex:none;margin-left:auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.ct__wa .ct__go svg{width:16px;height:16px}
+.ct__wa:hover .ct__go{transform:rotate(45deg)}
+.ct__list{display:grid;gap:.55rem;list-style:none;margin:0;padding:0}
+.ct__row{display:flex;align-items:center;gap:.85rem;padding:.8rem 1rem;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
+a.ct__row:hover{background:rgba(255,255,255,.15)}
+.ct__row i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);font-style:normal}
+.ct__row i svg{width:18px;height:18px}
+.ct__row small{display:block;font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d)}
+.ct__row b{display:block;font-weight:600;font-size:.98rem;line-height:1.3}
+.ct__row b.ct__tel{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.ct__form{display:block;padding:clamp(1.4rem,3vw,2.4rem)}
+.ct__form .form__ok{margin-top:1.4rem}
+.ct__form h3{margin:0 0 .4rem;font-size:clamp(1.3rem,1.8vw,1.6rem)}
+.ct__form>p{margin:0;color:var(--muted);font-size:.95rem}
+.ct__grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.4rem;margin-top:1.6rem}
+.ct__full{grid-column:1/-1}
+.ct .field label{margin:0 0 .2rem;font-size:.92rem;font-weight:600;color:var(--ink)}
+.ct .field input,.ct .field textarea{min-height:0;padding:.3rem 0 .5rem;border:0;border-bottom:1px solid #D5DBE3;border-radius:0;background:transparent;color:var(--ink);font-size:.95rem;font-weight:500;box-shadow:none;transition:border-color .2s}
+.ct .field textarea{min-height:96px;resize:vertical}
+.ct .field input:hover,.ct .field textarea:hover{border-bottom-color:#AEB8C5}
+.ct .field input:focus,.ct .field textarea:focus{background:transparent;border-bottom:1px solid var(--red);outline:none}
+.ct .field input::placeholder,.ct .field textarea::placeholder{color:#A3ADBA;font-weight:400}
+.ct .field.is-bad input,.ct .field.is-bad textarea{border-bottom-color:var(--red)}
+.ct__send{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:1.6rem}
+.ct__send .btn[type=submit]{width:auto;min-height:52px;flex:none}
+.ct__send small{color:var(--muted);font-size:.84rem}
+.ct__send small a{color:var(--red);font-weight:600}
+.ct__wa b{white-space:nowrap}
+.ct__form.is-sent .ct__grid,.ct__form.is-sent .ct__send{display:none}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+@media(max-width:560px){.ct__grid{grid-template-columns:1fr}.ct__send .btn[type=submit]{width:100%;justify-content:space-between}}
 /* ===== Sub-pages (services / about / contact): notched page hero ===== */
 .hero--page .hero__panel{min-height:clamp(520px,74svh,760px);padding-bottom:clamp(8rem,11vw,9.5rem)}
 .hero--page + .tq + .section{padding-top:var(--sec-tight)}
@@ -2081,7 +2126,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
     </nav>
 
     <div class="nav__right">
-      <a class="btn btn--red" href="contact.html"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="btn btn--red" href="index.html#quote"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -2115,20 +2160,20 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
 <!-- ================= Services line (scroll-driven marquee) ================= -->
 <section class="tq" aria-label="Our charter services">
   <ul class="tq__track">
-      <li><a href="contact.html">Corporate shuttles</a><i aria-hidden="true">✶</i></li>
-      <li><a href="contact.html">Wedding guest shuttles</a><i aria-hidden="true">✶</i></li>
-      <li><a href="contact.html">O'Hare &amp; Midway transfers</a><i aria-hidden="true">✶</i></li>
-      <li><a href="contact.html">School field trips</a><i aria-hidden="true">✶</i></li>
-      <li><a href="contact.html">Team &amp; fan travel</a><i aria-hidden="true">✶</i></li>
-      <li><a href="contact.html">Private Chicago tours</a><i aria-hidden="true">✶</i></li>
-      <li><a href="contact.html">Hourly charters</a><i aria-hidden="true">✶</i></li>
-      <li aria-hidden="true"><a href="contact.html" tabindex="-1">Corporate shuttles</a><i aria-hidden="true">✶</i></li>
-      <li aria-hidden="true"><a href="contact.html" tabindex="-1">Wedding guest shuttles</a><i aria-hidden="true">✶</i></li>
-      <li aria-hidden="true"><a href="contact.html" tabindex="-1">O'Hare &amp; Midway transfers</a><i aria-hidden="true">✶</i></li>
-      <li aria-hidden="true"><a href="contact.html" tabindex="-1">School field trips</a><i aria-hidden="true">✶</i></li>
-      <li aria-hidden="true"><a href="contact.html" tabindex="-1">Team &amp; fan travel</a><i aria-hidden="true">✶</i></li>
-      <li aria-hidden="true"><a href="contact.html" tabindex="-1">Private Chicago tours</a><i aria-hidden="true">✶</i></li>
-      <li aria-hidden="true"><a href="contact.html" tabindex="-1">Hourly charters</a><i aria-hidden="true">✶</i></li>
+      <li><a href="index.html#quote">Corporate shuttles</a><i aria-hidden="true">✶</i></li>
+      <li><a href="index.html#quote">Wedding guest shuttles</a><i aria-hidden="true">✶</i></li>
+      <li><a href="index.html#quote">O'Hare &amp; Midway transfers</a><i aria-hidden="true">✶</i></li>
+      <li><a href="index.html#quote">School field trips</a><i aria-hidden="true">✶</i></li>
+      <li><a href="index.html#quote">Team &amp; fan travel</a><i aria-hidden="true">✶</i></li>
+      <li><a href="index.html#quote">Private Chicago tours</a><i aria-hidden="true">✶</i></li>
+      <li><a href="index.html#quote">Hourly charters</a><i aria-hidden="true">✶</i></li>
+      <li aria-hidden="true"><a href="index.html#quote" tabindex="-1">Corporate shuttles</a><i aria-hidden="true">✶</i></li>
+      <li aria-hidden="true"><a href="index.html#quote" tabindex="-1">Wedding guest shuttles</a><i aria-hidden="true">✶</i></li>
+      <li aria-hidden="true"><a href="index.html#quote" tabindex="-1">O'Hare &amp; Midway transfers</a><i aria-hidden="true">✶</i></li>
+      <li aria-hidden="true"><a href="index.html#quote" tabindex="-1">School field trips</a><i aria-hidden="true">✶</i></li>
+      <li aria-hidden="true"><a href="index.html#quote" tabindex="-1">Team &amp; fan travel</a><i aria-hidden="true">✶</i></li>
+      <li aria-hidden="true"><a href="index.html#quote" tabindex="-1">Private Chicago tours</a><i aria-hidden="true">✶</i></li>
+      <li aria-hidden="true"><a href="index.html#quote" tabindex="-1">Hourly charters</a><i aria-hidden="true">✶</i></li>
   </ul>
 </section>
 
@@ -2148,7 +2193,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
         <li><span class="ab__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M7.5 20v-3M16.5 20v-3"/><circle cx="8" cy="14" r=".6" fill="currentColor"/><circle cx="16" cy="14" r=".6" fill="currentColor"/></svg></span><b>Clean, modern vehicles</b><p>Spotless coaches and vans, prepared before every trip.</p></li>
         <li><span class="ab__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5 11 5h7.5a1 1 0 0 1 1 1v7.5L12 21a1.4 1.4 0 0 1-2 0l-6.5-6.5a1.4 1.4 0 0 1 0-2Z"/><circle cx="15.5" cy="8.5" r="1.3"/></svg></span><b>Clear pricing</b><p>One straightforward quote for your trip, with no surprise add-ons.</p></li>
       </ul>
-      <div class="ab__cta"><a class="btn btn--red" href="contact.html"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="ab__call" href="tel:+13124146559"><small>Or call us</small>(312) 414-6559</a></div>
+      <div class="ab__cta"><a class="btn btn--red" href="index.html#quote"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="ab__call" href="tel:+13124146559"><small>Or call us</small>(312) 414-6559</a></div>
     </div>
   </div>
 </section>
@@ -2168,7 +2213,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
           <p class="wd__desc">Every neighborhood, from downtown to the city limits.</p>
           <div class="wd__tag"><p class="wd__label">City of Chicago</p></div>
         </div>
-        <ul class="wd__list"><li><a href="contact.html" data-drop="The Loop, Chicago, IL"><b>The Loop &amp; River North</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="North Side, Chicago, IL"><b>North Side</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="South Side, Chicago, IL"><b>South Side</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="West Side, Chicago, IL"><b>West Side</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="O'Hare International Airport (ORD)"><b>O'Hare &amp; Midway</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
+        <ul class="wd__list"><li><a href="index.html#quote" data-drop="The Loop, Chicago, IL"><b>The Loop &amp; River North</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="North Side, Chicago, IL"><b>North Side</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="South Side, Chicago, IL"><b>South Side</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="West Side, Chicago, IL"><b>West Side</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="O'Hare International Airport (ORD)"><b>O'Hare &amp; Midway</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
       </article>
       <article class="wd__card">
         <div class="wd__sign" style="--img:url('https://images.unsplash.com/photo-1753294141585-a34d9e243876?auto=format&fit=crop&w=640&q=70')">
@@ -2177,7 +2222,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
           <p class="wd__desc">North Shore and northwest towns, including Lake and McHenry counties.</p>
           <div class="wd__tag"><p class="wd__label">North &amp; Northwest</p></div>
         </div>
-        <ul class="wd__list"><li><a href="contact.html" data-drop="Evanston, IL"><b>Evanston</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Skokie, IL"><b>Skokie</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Rosemont, IL"><b>Rosemont</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Schaumburg, IL"><b>Schaumburg</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Arlington Heights, IL"><b>Arlington Heights</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
+        <ul class="wd__list"><li><a href="index.html#quote" data-drop="Evanston, IL"><b>Evanston</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Skokie, IL"><b>Skokie</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Rosemont, IL"><b>Rosemont</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Schaumburg, IL"><b>Schaumburg</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Arlington Heights, IL"><b>Arlington Heights</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
       </article>
       <article class="wd__card">
         <div class="wd__sign" style="--img:url('https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?auto=format&fit=crop&w=640&q=70')">
@@ -2186,7 +2231,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
           <p class="wd__desc">DuPage and Kane county towns and corporate campuses.</p>
           <div class="wd__tag"><p class="wd__label">West suburbs</p></div>
         </div>
-        <ul class="wd__list"><li><a href="contact.html" data-drop="Oak Park, IL"><b>Oak Park</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Oak Brook, IL"><b>Oak Brook</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Naperville, IL"><b>Naperville</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Aurora, IL"><b>Aurora</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
+        <ul class="wd__list"><li><a href="index.html#quote" data-drop="Oak Park, IL"><b>Oak Park</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Oak Brook, IL"><b>Oak Brook</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Naperville, IL"><b>Naperville</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Aurora, IL"><b>Aurora</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
       </article>
       <article class="wd__card">
         <div class="wd__sign" style="--img:url('https://images.unsplash.com/photo-1530398649711-9e99b07c484f?auto=format&fit=crop&w=640&q=70')">
@@ -2195,12 +2240,12 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
           <p class="wd__desc">South and southwest Cook County and Will County.</p>
           <div class="wd__tag"><p class="wd__label">South &amp; Southwest</p></div>
         </div>
-        <ul class="wd__list"><li><a href="contact.html" data-drop="Oak Lawn, IL"><b>Oak Lawn</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Orland Park, IL"><b>Orland Park</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Tinley Park, IL"><b>Tinley Park</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="contact.html" data-drop="Joliet, IL"><b>Joliet</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
+        <ul class="wd__list"><li><a href="index.html#quote" data-drop="Oak Lawn, IL"><b>Oak Lawn</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Orland Park, IL"><b>Orland Park</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Tinley Park, IL"><b>Tinley Park</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li><li><a href="index.html#quote" data-drop="Joliet, IL"><b>Joliet</b><svg class="wd__go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li></ul>
       </article>
     </div>
     <div class="wd__area"><p>Counties we cover</p><ul><li>Cook</li><li>DuPage</li><li>Lake</li><li>Will</li><li>Kane</li><li>McHenry</li></ul></div>
     <p class="wd__note">Don't see your town? If it's in Chicagoland, we'll get you there. Just add the address to your quote.</p>
-    <div class="wd__cta"><a class="btn btn--red" href="contact.html"><span class="btn__tx">Plan my trip</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+    <div class="wd__cta"><a class="btn btn--red" href="index.html#quote"><span class="btn__tx">Plan my trip</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
   </div>
 </section>
 
@@ -2259,7 +2304,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       <div class="foot__brand">
         <h2>Charter buses. <em class="nl">Chicago made easy.</em></h2>
         <p>From the airport curb to the stadium gate, one call moves your whole group.</p>
-        <a class="foot__cta" href="contact.html">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="foot__cta" href="index.html#quote">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <nav aria-label="Charter services">
         <h3>Services</h3>
@@ -2434,6 +2479,8 @@ ins.forEach(inp=>{const fld=inp.closest('.field'),id='loc'+(++n);
 });
 document.addEventListener('click',e=>{document.querySelectorAll('.loc__pop').forEach(p=>{if(!p.parentElement.contains(e.target)){p.hidden=true;const i=p.parentElement.querySelector('input[data-loc]');i&&i.setAttribute('aria-expanded','false');}});});
 })();
+/* Contact form: simple required-field check before sending */
+document.querySelectorAll('.ct__form').forEach(f=>f.addEventListener('submit',e=>{let ok=true;f.querySelectorAll('[required]').forEach(x=>{const bad=!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value));x.closest('.field').classList.toggle('is-bad',bad);if(bad&&ok){ok=false;x.focus();}});if(!ok){e.preventDefault();e.stopImmediatePropagation();}},true));
 /* Quote forms: One way / Round trip / Hourly buttons show the fields each trip needs */
 document.querySelectorAll('.hq__trips').forEach(g=>{const f=g.closest('form');
 const bs=[...g.querySelectorAll('.hq__trip')],trip=f.querySelector('input[name=trip]'),hint=document.getElementById(g.dataset.hint);
@@ -2541,7 +2588,7 @@ const today=new Date();today.setHours(0,0,0,0);const maxM=new Date(today.getFull
 let view=new Date(today.getFullYear(),today.getMonth(),1),sel=null,time=null;
 const fmtD=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const TIMES=[];for(let h=5;h<=23;h++)for(const m of[0,30]){const hh=h%12||12;TIMES.push(hh+':'+(m?'30':'00')+(h<12?'am':'pm'));}
+const TIMES=[];for(let h=0;h<=23;h++)for(const m of[0,30]){const hh=h%12||12;TIMES.push(hh+':'+(m?'30':'00')+(h<12?'am':'pm'));}
 function cal(){mlabel.textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
   prevB.disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);bk.querySelector('.bk__nav[data-m="1"]').disabled=view>=maxM;
   days.innerHTML='';const first=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
@@ -2557,7 +2604,7 @@ function showTimes(){pick.classList.add('has-day');times.hidden=false;dayLbl.tex
     const nx=document.createElement('button');nx.type='button';nx.className='bk__next';nx.textContent='Next';
     a.addEventListener('click',()=>{time=t;slots.querySelectorAll('.bk__slot').forEach(r=>r.classList.toggle('is-on',r===row));});
     nx.addEventListener('click',go2);row.append(a,nx);slots.appendChild(row);});
-  const nine=[...slots.children][8];if(nine&&!time)slots.scrollTop=nine.offsetTop-slots.offsetTop;}
+  const nine=[...slots.children][18];if(nine&&!time)slots.scrollTop=nine.offsetTop-slots.offsetTop;}
 function go2(){dIn.value=iso(sel);tIn.value=time;when.hidden=false;when.querySelector('span').textContent=time+', '+sel.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   st1.hidden=true;st2.hidden=false;setTimeout(()=>form.querySelector('#name').focus({preventScroll:true}),50);}
 bk.querySelector('.bk__back').addEventListener('click',()=>{st2.hidden=true;st1.hidden=false;});
@@ -2592,7 +2639,7 @@ all.forEach(x=>{const btn=x.querySelector('.dd__btn'),pop=x.querySelector('.dd__
 const render=()=>{if(kind==='date'){const t=new Date();t.setHours(0,0,0,0);const y=view.getFullYear(),m=view.getMonth(),first=(new Date(y,m,1).getDay()),days=new Date(y,m+1,0).getDate();const canPrev=new Date(y,m,1)>new Date(t.getFullYear(),t.getMonth(),1);
 let h=`<div class="dd__cal-h"><button type="button" class="dd__nav" data-nav="-1" aria-label="Previous month" ${canPrev?'':'disabled'}>‹</button><b>${M[m]} ${y}</b><button type="button" class="dd__nav" data-nav="1" aria-label="Next month">›</button></div><div class="dd__wk">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span>${d}</span>`).join('')}</div><div class="dd__days">`;
 for(let i=0;i<first;i++)h+='<span></span>';for(let d=1;d<=days;d++){const dt=new Date(y,m,d),v=iso(dt),past=dt<t;h+=`<button type="button" data-v="${v}" class="${v===hid.value?'is-on':''}${+dt===+t?' is-today':''}" ${past?'disabled':''} aria-label="${M[m]} ${d}, ${y}">${d}</button>`}
-pop.innerHTML=h+'</div>'}else{let opts=kind==='time'?Array.from({length:38},(_,i)=>{const mins=300+i*30;return[pad(mins/60|0)+':'+pad(mins%60)]}).map(([v])=>[v,fmtT(v)]):x.dataset.options.split('|').map(o=>[o,o]);
+pop.innerHTML=h+'</div>'}else{let opts=kind==='time'?Array.from({length:48},(_,i)=>{const mins=i*30;return[pad(mins/60|0)+':'+pad(mins%60)]}).map(([v])=>[v,fmtT(v)]):x.dataset.options.split('|').map(o=>[o,o]);
 pop.innerHTML='<div class="dd__list">'+opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${v===hid.value?'is-on':''}">${l}</button>`).join('')+'</div>'}};
 btn.addEventListener('click',()=>{const was=!pop.hidden;all.forEach(close);if(was)return;if(kind==='date'&&hid.value){const[y,m]=hid.value.split('-').map(Number);view=new Date(y,m-1,1)}render();pop.hidden=false;x.classList.add('open');btn.setAttribute('aria-expanded','true');const on=pop.querySelector('.is-on'),list=pop.querySelector('.dd__list');if(on&&list)list.scrollTop=on.offsetTop-list.clientHeight/2+on.offsetHeight/2;(on||pop.querySelector('.dd__days .is-today:not([disabled])')||pop.querySelector('.dd__days button:not([disabled]),.dd__list button'))?.focus({preventScroll:true})});
 pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.nav){const n=b.dataset.nav;view.setMonth(view.getMonth()+ +n);render();const nb=pop.querySelector(`[data-nav="${n}"]`);(nb&&!nb.disabled?nb:pop.querySelector('.dd__days button:not([disabled])'))?.focus({preventScroll:true});return}const v=b.dataset.v;if(kind==='date'){const[y,m,d]=v.split('-').map(Number);set(x,v,new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))}else set(x,v,b.textContent);close(x);btn.focus()});

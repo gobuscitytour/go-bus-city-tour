@@ -1961,6 +1961,51 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
 .hq__trip span{white-space:nowrap}
 @media(max-width:440px){.hero .hq__send{grid-column:1/-1}.hq__trip{gap:.3rem;padding:0 .35rem;font-size:.8rem}.hq__trip svg{width:14px;height:14px}}
 @media(prefers-reduced-motion:reduce){.hero .hq__grid .field.is-new{animation:none}}
+/* ===== Contact page: simple contact card (WhatsApp, call, email + message form) ===== */
+.ct{display:grid;grid-template-columns:minmax(360px,.42fr) 1fr;gap:10px;max-width:1120px;margin:0 auto;padding:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 60px rgba(10,20,36,.07)}
+.ct__info{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:1.1rem;padding:clamp(1.5rem,3vw,2.2rem);border-radius:calc(var(--r) - 10px);color:#fff;background:var(--ink)}
+.ct__info::before{content:'';position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1742234574058-56ed4c02fc35?auto=format&fit=crop&w=900&q=70') center 60%/cover no-repeat}
+.ct__info::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,36,.9) 0%,rgba(10,20,36,.8) 55%,rgba(10,20,36,.94) 100%)}
+.ct__info h3{margin:0;font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.1;color:#fff}
+.ct__info h3 em{font-family:var(--serif);font-weight:400;color:var(--sky-soft)}
+.ct__info>p{margin:0;font-size:.95rem;color:var(--muted-d)}
+.ct__wa{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.1rem;border-radius:18px;background:#25D366;color:var(--ink);text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .2s}
+.ct__wa:hover{transform:translateY(-2px);background:#33DE75}
+.ct__wa svg{flex:none;width:30px;height:30px}
+.ct__wa b{display:block;font-family:var(--display);font-size:1.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.ct__wa small{display:block;font-size:.8rem;font-weight:500;opacity:.8}
+.ct__wa .ct__go{flex:none;margin-left:auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.ct__wa .ct__go svg{width:16px;height:16px}
+.ct__wa:hover .ct__go{transform:rotate(45deg)}
+.ct__list{display:grid;gap:.55rem;list-style:none;margin:0;padding:0}
+.ct__row{display:flex;align-items:center;gap:.85rem;padding:.8rem 1rem;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
+a.ct__row:hover{background:rgba(255,255,255,.15)}
+.ct__row i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);font-style:normal}
+.ct__row i svg{width:18px;height:18px}
+.ct__row small{display:block;font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d)}
+.ct__row b{display:block;font-weight:600;font-size:.98rem;line-height:1.3}
+.ct__row b.ct__tel{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.ct__form{display:block;padding:clamp(1.4rem,3vw,2.4rem)}
+.ct__form .form__ok{margin-top:1.4rem}
+.ct__form h3{margin:0 0 .4rem;font-size:clamp(1.3rem,1.8vw,1.6rem)}
+.ct__form>p{margin:0;color:var(--muted);font-size:.95rem}
+.ct__grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.4rem;margin-top:1.6rem}
+.ct__full{grid-column:1/-1}
+.ct .field label{margin:0 0 .2rem;font-size:.92rem;font-weight:600;color:var(--ink)}
+.ct .field input,.ct .field textarea{min-height:0;padding:.3rem 0 .5rem;border:0;border-bottom:1px solid #D5DBE3;border-radius:0;background:transparent;color:var(--ink);font-size:.95rem;font-weight:500;box-shadow:none;transition:border-color .2s}
+.ct .field textarea{min-height:96px;resize:vertical}
+.ct .field input:hover,.ct .field textarea:hover{border-bottom-color:#AEB8C5}
+.ct .field input:focus,.ct .field textarea:focus{background:transparent;border-bottom:1px solid var(--red);outline:none}
+.ct .field input::placeholder,.ct .field textarea::placeholder{color:#A3ADBA;font-weight:400}
+.ct .field.is-bad input,.ct .field.is-bad textarea{border-bottom-color:var(--red)}
+.ct__send{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:1.6rem}
+.ct__send .btn[type=submit]{width:auto;min-height:52px;flex:none}
+.ct__send small{color:var(--muted);font-size:.84rem}
+.ct__send small a{color:var(--red);font-weight:600}
+.ct__wa b{white-space:nowrap}
+.ct__form.is-sent .ct__grid,.ct__form.is-sent .ct__send{display:none}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+@media(max-width:560px){.ct__grid{grid-template-columns:1fr}.ct__send .btn[type=submit]{width:100%;justify-content:space-between}}
 /* ===== Sub-pages (services / about / contact): notched page hero ===== */
 .hero--page .hero__panel{min-height:clamp(520px,74svh,760px);padding-bottom:clamp(8rem,11vw,9.5rem)}
 .hero--page + .tq + .section{padding-top:var(--sec-tight)}
@@ -2108,7 +2153,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
     </nav>
 
     <div class="nav__right">
-      <a class="btn btn--red" href="../contact.html"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="btn btn--red" href="../index.html#quote"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -2166,11 +2211,11 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
 <p>A clean, modern coach and a courteous driver are part of your event. Ask about vehicle condition and how the company handles last-minute changes.</p>
 
 <h2 id="book">What to send for a quote</h2>
-<p>Event dates, hotel addresses, the venue, the expected number of riders per run and the hours you need service. <a href="../contact.html">Request a free corporate shuttle quote</a> or see <a href="../services.html">our corporate and convention services</a>.</p>
+<p>Event dates, hotel addresses, the venue, the expected number of riders per run and the hours you need service. <a href="../index.html#quote">Request a free corporate shuttle quote</a> or see <a href="../services.html">our corporate and convention services</a>.</p>
     </article>
     <aside class="post__side" aria-label="In this guide">
       <nav class="post__toc" aria-label="Table of contents"><p class="post__kw">In this guide</p><ol><li><a href="#types">Three kinds of corporate transport</a></li><li><a href="#schedule">Plan the schedule around the agenda</a></li><li><a href="#communication">Tell attendees where to go</a></li><li><a href="#brand">Small details that look professional</a></li><li><a href="#book">What to send for a quote</a></li></ol></nav>
-      <div class="post__cta"><h3>Planning a <em>group trip?</em></h3><p>Tell us the date, route and group size. We reply with one clear price.</p><a class="btn btn--red" href="../contact.html"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+      <div class="post__cta"><h3>Planning a <em>group trip?</em></h3><p>Tell us the date, route and group size. We reply with one clear price.</p><a class="btn btn--red" href="../index.html#quote"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
     </aside>
   </div>
 </section>
@@ -2232,7 +2277,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       <div class="foot__brand">
         <h2>Charter buses. <em class="nl">Chicago made easy.</em></h2>
         <p>From the airport curb to the stadium gate, one call moves your whole group.</p>
-        <a class="foot__cta" href="../contact.html">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="foot__cta" href="../index.html#quote">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <nav aria-label="Charter services">
         <h3>Services</h3>
@@ -2407,6 +2452,8 @@ ins.forEach(inp=>{const fld=inp.closest('.field'),id='loc'+(++n);
 });
 document.addEventListener('click',e=>{document.querySelectorAll('.loc__pop').forEach(p=>{if(!p.parentElement.contains(e.target)){p.hidden=true;const i=p.parentElement.querySelector('input[data-loc]');i&&i.setAttribute('aria-expanded','false');}});});
 })();
+/* Contact form: simple required-field check before sending */
+document.querySelectorAll('.ct__form').forEach(f=>f.addEventListener('submit',e=>{let ok=true;f.querySelectorAll('[required]').forEach(x=>{const bad=!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value));x.closest('.field').classList.toggle('is-bad',bad);if(bad&&ok){ok=false;x.focus();}});if(!ok){e.preventDefault();e.stopImmediatePropagation();}},true));
 /* Quote forms: One way / Round trip / Hourly buttons show the fields each trip needs */
 document.querySelectorAll('.hq__trips').forEach(g=>{const f=g.closest('form');
 const bs=[...g.querySelectorAll('.hq__trip')],trip=f.querySelector('input[name=trip]'),hint=document.getElementById(g.dataset.hint);
@@ -2514,7 +2561,7 @@ const today=new Date();today.setHours(0,0,0,0);const maxM=new Date(today.getFull
 let view=new Date(today.getFullYear(),today.getMonth(),1),sel=null,time=null;
 const fmtD=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const TIMES=[];for(let h=5;h<=23;h++)for(const m of[0,30]){const hh=h%12||12;TIMES.push(hh+':'+(m?'30':'00')+(h<12?'am':'pm'));}
+const TIMES=[];for(let h=0;h<=23;h++)for(const m of[0,30]){const hh=h%12||12;TIMES.push(hh+':'+(m?'30':'00')+(h<12?'am':'pm'));}
 function cal(){mlabel.textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
   prevB.disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);bk.querySelector('.bk__nav[data-m="1"]').disabled=view>=maxM;
   days.innerHTML='';const first=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
@@ -2530,7 +2577,7 @@ function showTimes(){pick.classList.add('has-day');times.hidden=false;dayLbl.tex
     const nx=document.createElement('button');nx.type='button';nx.className='bk__next';nx.textContent='Next';
     a.addEventListener('click',()=>{time=t;slots.querySelectorAll('.bk__slot').forEach(r=>r.classList.toggle('is-on',r===row));});
     nx.addEventListener('click',go2);row.append(a,nx);slots.appendChild(row);});
-  const nine=[...slots.children][8];if(nine&&!time)slots.scrollTop=nine.offsetTop-slots.offsetTop;}
+  const nine=[...slots.children][18];if(nine&&!time)slots.scrollTop=nine.offsetTop-slots.offsetTop;}
 function go2(){dIn.value=iso(sel);tIn.value=time;when.hidden=false;when.querySelector('span').textContent=time+', '+sel.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   st1.hidden=true;st2.hidden=false;setTimeout(()=>form.querySelector('#name').focus({preventScroll:true}),50);}
 bk.querySelector('.bk__back').addEventListener('click',()=>{st2.hidden=true;st1.hidden=false;});
@@ -2565,7 +2612,7 @@ all.forEach(x=>{const btn=x.querySelector('.dd__btn'),pop=x.querySelector('.dd__
 const render=()=>{if(kind==='date'){const t=new Date();t.setHours(0,0,0,0);const y=view.getFullYear(),m=view.getMonth(),first=(new Date(y,m,1).getDay()),days=new Date(y,m+1,0).getDate();const canPrev=new Date(y,m,1)>new Date(t.getFullYear(),t.getMonth(),1);
 let h=`<div class="dd__cal-h"><button type="button" class="dd__nav" data-nav="-1" aria-label="Previous month" ${canPrev?'':'disabled'}>‹</button><b>${M[m]} ${y}</b><button type="button" class="dd__nav" data-nav="1" aria-label="Next month">›</button></div><div class="dd__wk">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span>${d}</span>`).join('')}</div><div class="dd__days">`;
 for(let i=0;i<first;i++)h+='<span></span>';for(let d=1;d<=days;d++){const dt=new Date(y,m,d),v=iso(dt),past=dt<t;h+=`<button type="button" data-v="${v}" class="${v===hid.value?'is-on':''}${+dt===+t?' is-today':''}" ${past?'disabled':''} aria-label="${M[m]} ${d}, ${y}">${d}</button>`}
-pop.innerHTML=h+'</div>'}else{let opts=kind==='time'?Array.from({length:38},(_,i)=>{const mins=300+i*30;return[pad(mins/60|0)+':'+pad(mins%60)]}).map(([v])=>[v,fmtT(v)]):x.dataset.options.split('|').map(o=>[o,o]);
+pop.innerHTML=h+'</div>'}else{let opts=kind==='time'?Array.from({length:48},(_,i)=>{const mins=i*30;return[pad(mins/60|0)+':'+pad(mins%60)]}).map(([v])=>[v,fmtT(v)]):x.dataset.options.split('|').map(o=>[o,o]);
 pop.innerHTML='<div class="dd__list">'+opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${v===hid.value?'is-on':''}">${l}</button>`).join('')+'</div>'}};
 btn.addEventListener('click',()=>{const was=!pop.hidden;all.forEach(close);if(was)return;if(kind==='date'&&hid.value){const[y,m]=hid.value.split('-').map(Number);view=new Date(y,m-1,1)}render();pop.hidden=false;x.classList.add('open');btn.setAttribute('aria-expanded','true');const on=pop.querySelector('.is-on'),list=pop.querySelector('.dd__list');if(on&&list)list.scrollTop=on.offsetTop-list.clientHeight/2+on.offsetHeight/2;(on||pop.querySelector('.dd__days .is-today:not([disabled])')||pop.querySelector('.dd__days button:not([disabled]),.dd__list button'))?.focus({preventScroll:true})});
 pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.nav){const n=b.dataset.nav;view.setMonth(view.getMonth()+ +n);render();const nb=pop.querySelector(`[data-nav="${n}"]`);(nb&&!nb.disabled?nb:pop.querySelector('.dd__days button:not([disabled])'))?.focus({preventScroll:true});return}const v=b.dataset.v;if(kind==='date'){const[y,m,d]=v.split('-').map(Number);set(x,v,new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))}else set(x,v,b.textContent);close(x);btn.focus()});

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 <!-- ================= SEO ================= -->
-<title>Contact &amp; Free Charter Bus Quote | Go Bus City Travel</title>
+<title>Contact Us | Go Bus City Travel</title>
 <link rel="preload" as="image" href="assets/img/hero.jpg" fetchpriority="high" />
-<meta name="description" content="Request a free charter bus quote in Chicago. Pick your date and pickup time, tell us about your group, and we reply with one clear price." />
+<meta name="description" content="Contact Go Bus City Travel: chat on WhatsApp, email us or send a message. Charter bus service across Chicago and the suburbs." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <!-- TODO: replace with the live domain before launch -->
 <link rel="canonical" href="https://www.gobuschicago.com/contact" />
@@ -21,15 +21,15 @@
 <meta property="og:site_name" content="Go Bus City Travel" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:url" content="https://www.gobuschicago.com/contact" />
-<meta property="og:title" content="Contact &amp; Free Charter Bus Quote | Go Bus City Travel" />
-<meta property="og:description" content="Request a free charter bus quote in Chicago. Pick your date and pickup time, tell us about your group, and we reply with one clear price." />
+<meta property="og:title" content="Contact Us | Go Bus City Travel" />
+<meta property="og:description" content="Contact Go Bus City Travel: chat on WhatsApp, email us or send a message. Charter bus service across Chicago and the suburbs." />
 <meta property="og:image" content="https://images.unsplash.com/photo-1742234574058-56ed4c02fc35?auto=format&fit=crop&w=1200&q=80&h=630" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Chicago skyline illuminated at night" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Contact &amp; Free Charter Bus Quote | Go Bus City Travel" />
-<meta name="twitter:description" content="Request a free charter bus quote in Chicago. Pick your date and pickup time, tell us about your group, and we reply with one clear price." />
+<meta name="twitter:title" content="Contact Us | Go Bus City Travel" />
+<meta name="twitter:description" content="Contact Go Bus City Travel: chat on WhatsApp, email us or send a message. Charter bus service across Chicago and the suburbs." />
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1742234574058-56ed4c02fc35?auto=format&fit=crop&w=1200&q=80&h=630" />
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%20role%3D%22img%22%20aria-label%3D%22GoBus%22%3E%20%20%3Ctitle%3EGoBus%3C%2Ftitle%3E%20%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%230A1F44%22%2F%3E%20%20%3Cg%20fill%3D%22%2341B6E6%22%3E%3Cpath%20d%3D%22M12%2050%20L42%2044%20L39%2051Z%22%2F%3E%3Cpath%20d%3D%22M16%2065%20L42%2061%20L39%2067Z%22%2F%3E%3Cpath%20d%3D%22M22%2080%20L42%2078%20L39%2084Z%22%2F%3E%3C%2Fg%3E%20%20%3Cg%20transform%3D%22translate%2813.6%200%29%20skewX%28-12%29%22%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%2264%22%20r%3D%2234%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%2264%22%20r%3D%2226%22%20fill%3D%22%230A1F44%22%2F%3E%3C%2Fg%3E%20%20%3Cpath%20fill%3D%22%23E4002B%22%20d%3D%22M76.00%2C43.00%20L80.80%2C55.69%20L94.19%2C53.50%20L85.60%2C64.00%20L94.19%2C74.50%20L80.80%2C72.31%20L76.00%2C85.00%20L71.20%2C72.31%20L57.81%2C74.50%20L66.40%2C64.00%20L57.81%2C53.50%20L71.20%2C55.69Z%22%2F%3E%3C%2Fsvg%3E" />
@@ -90,6 +90,19 @@
    "name": "Contact Go Bus City Travel",
    "about": {
     "@id": "https://www.gobuschicago.com/#business"
+   },
+   "mainEntity": {
+    "@type": "Organization",
+    "@id": "https://www.gobuschicago.com/#business",
+    "contactPoint": [
+     {
+      "@type": "ContactPoint",
+      "telephone": "+1-312-414-6559",
+      "contactType": "customer service",
+      "areaServed": "US-IL",
+      "availableLanguage": "English"
+     }
+    ]
    }
   }
  ]
@@ -1934,6 +1947,51 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
 .hq__trip span{white-space:nowrap}
 @media(max-width:440px){.hero .hq__send{grid-column:1/-1}.hq__trip{gap:.3rem;padding:0 .35rem;font-size:.8rem}.hq__trip svg{width:14px;height:14px}}
 @media(prefers-reduced-motion:reduce){.hero .hq__grid .field.is-new{animation:none}}
+/* ===== Contact page: simple contact card (WhatsApp, call, email + message form) ===== */
+.ct{display:grid;grid-template-columns:minmax(360px,.42fr) 1fr;gap:10px;max-width:1120px;margin:0 auto;padding:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 60px rgba(10,20,36,.07)}
+.ct__info{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:1.1rem;padding:clamp(1.5rem,3vw,2.2rem);border-radius:calc(var(--r) - 10px);color:#fff;background:var(--ink)}
+.ct__info::before{content:'';position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1742234574058-56ed4c02fc35?auto=format&fit=crop&w=900&q=70') center 60%/cover no-repeat}
+.ct__info::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,36,.9) 0%,rgba(10,20,36,.8) 55%,rgba(10,20,36,.94) 100%)}
+.ct__info h3{margin:0;font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.1;color:#fff}
+.ct__info h3 em{font-family:var(--serif);font-weight:400;color:var(--sky-soft)}
+.ct__info>p{margin:0;font-size:.95rem;color:var(--muted-d)}
+.ct__wa{display:flex;align-items:center;gap:.75rem;padding:.9rem 1.1rem;border-radius:18px;background:#25D366;color:var(--ink);text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .2s}
+.ct__wa:hover{transform:translateY(-2px);background:#33DE75}
+.ct__wa svg{flex:none;width:30px;height:30px}
+.ct__wa b{display:block;font-family:var(--display);font-size:1.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.ct__wa small{display:block;font-size:.8rem;font-weight:500;opacity:.8}
+.ct__wa .ct__go{flex:none;margin-left:auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.ct__wa .ct__go svg{width:16px;height:16px}
+.ct__wa:hover .ct__go{transform:rotate(45deg)}
+.ct__list{display:grid;gap:.55rem;list-style:none;margin:0;padding:0}
+.ct__row{display:flex;align-items:center;gap:.85rem;padding:.8rem 1rem;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
+a.ct__row:hover{background:rgba(255,255,255,.15)}
+.ct__row i{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);font-style:normal}
+.ct__row i svg{width:18px;height:18px}
+.ct__row small{display:block;font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d)}
+.ct__row b{display:block;font-weight:600;font-size:.98rem;line-height:1.3}
+.ct__row b.ct__tel{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.ct__form{display:block;padding:clamp(1.4rem,3vw,2.4rem)}
+.ct__form .form__ok{margin-top:1.4rem}
+.ct__form h3{margin:0 0 .4rem;font-size:clamp(1.3rem,1.8vw,1.6rem)}
+.ct__form>p{margin:0;color:var(--muted);font-size:.95rem}
+.ct__grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.4rem;margin-top:1.6rem}
+.ct__full{grid-column:1/-1}
+.ct .field label{margin:0 0 .2rem;font-size:.92rem;font-weight:600;color:var(--ink)}
+.ct .field input,.ct .field textarea{min-height:0;padding:.3rem 0 .5rem;border:0;border-bottom:1px solid #D5DBE3;border-radius:0;background:transparent;color:var(--ink);font-size:.95rem;font-weight:500;box-shadow:none;transition:border-color .2s}
+.ct .field textarea{min-height:96px;resize:vertical}
+.ct .field input:hover,.ct .field textarea:hover{border-bottom-color:#AEB8C5}
+.ct .field input:focus,.ct .field textarea:focus{background:transparent;border-bottom:1px solid var(--red);outline:none}
+.ct .field input::placeholder,.ct .field textarea::placeholder{color:#A3ADBA;font-weight:400}
+.ct .field.is-bad input,.ct .field.is-bad textarea{border-bottom-color:var(--red)}
+.ct__send{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:1.6rem}
+.ct__send .btn[type=submit]{width:auto;min-height:52px;flex:none}
+.ct__send small{color:var(--muted);font-size:.84rem}
+.ct__send small a{color:var(--red);font-weight:600}
+.ct__wa b{white-space:nowrap}
+.ct__form.is-sent .ct__grid,.ct__form.is-sent .ct__send{display:none}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+@media(max-width:560px){.ct__grid{grid-template-columns:1fr}.ct__send .btn[type=submit]{width:100%;justify-content:space-between}}
 /* ===== Sub-pages (services / about / contact): notched page hero ===== */
 .hero--page .hero__panel{min-height:clamp(520px,74svh,760px);padding-bottom:clamp(8rem,11vw,9.5rem)}
 .hero--page + .tq + .section{padding-top:var(--sec-tight)}
@@ -2081,7 +2139,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
     </nav>
 
     <div class="nav__right">
-      <a class="btn btn--red" href="#quote"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a class="btn btn--red" href="index.html#quote"><span class="btn__tx">Get a free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -2096,8 +2154,8 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
   <div class="wrap hero__clean rv">
     <div class="hero__copy" data-parallax-fade>
       <nav class="pg__crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span>Contact</nav>
-      <h1 id="hero-title">Get a <em>free quote</em> for your trip.</h1>
-      <p class="hero__lead">Tell us where and when you're going. We reply with one clear price, no surprises.</p>
+      <h1 id="hero-title">Talk to us, <em>we're here.</em></h1>
+      <p class="hero__lead">WhatsApp, email or send a message. Real people who know Chicago, ready to help with your trip.</p>
     </div>
   </div>
   <div class="hero__trust"><div class="hero__badge">
@@ -2105,100 +2163,45 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
     <div><b>Trusted by Chicago <em>groups</em></b><span><i aria-hidden="true">★★★★★</i> 5.0 average rating</span></div>
   </div></div>
   <div class="hero__more pg__more">
-    <p class="pg__count"><b>Free</b><span>No-obligation<br>quote</span></p>
-    <a class="hero__down" href="#quote" aria-label="Scroll to the quote form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <p class="pg__count"><b>Hi!</b><span>Say<br>hello</span></p>
+    <a class="hero__down" href="#contact" aria-label="Scroll to contact details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
   </div>
 </section>
 
 
-<section class="section" id="quote" aria-labelledby="quote-title">
+<section class="section" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="bk__head rv">
-      <p class="eyebrow">Free charter bus quote</p>
-      <h2 id="quote-title">Request a <em class="nl">free quote.</em></h2>
-      <p class="lead">Pick your trip date and pickup time, add a few details, and we'll reply with pricing and availability.</p>
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact-title">Talk to the <em class="nl">GoBus team.</em></h2>
+      <p class="lead">Message us on WhatsApp, send an email or leave a note below. We're happy to help with any question about your trip.</p>
     </div>
-
-    <div class="bk rv">
-      <aside class="bk__info">
+    <div class="ct rv">
+      <aside class="ct__info" aria-label="Contact details">
         <span class="bk__logo"><svg class="logo" viewBox="0 0 558 190" aria-hidden="true"><use href="#gbLogo"/></svg></span>
-        <h3 class="bk__title">Charter bus quote</h3>
-        <ul class="bk__meta">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Takes about 2 minutes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Free, no obligation</li>
-          <li class="bk__when" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Chicago &amp; suburbs (Central Time)</li>
+        <h3>Questions? <em>Just ask.</em></h3>
+        <p>The fastest way to reach us is WhatsApp. Tap the button and your chat opens in the app.</p>
+        <a class="ct__wa" href="https://wa.me/13124146559?text=Hi%20GoBus%2C%20I%20have%20a%20question%20about%20a%20charter%20bus." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.84zm4.5-6.13c-.25-.12-1.47-.72-1.7-.8-.22-.09-.39-.13-.55.12-.17.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/></svg><span><b>Chat on WhatsApp</b><small>Opens the WhatsApp app</small></span><span class="ct__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <ul class="ct__list">
+          <li><a class="ct__row" href="mailto:hello@gobuschicago.com"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>Email</small><b>hello@gobuschicago.com</b></span></a></li>
+          <li><span class="ct__row"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><span><small>Service area</small><b>Chicago, Chicagoland &amp; suburbs</b></span></span></li>
         </ul>
-        <p class="bk__desc">Tell us when and where your group is travelling. We'll match the right coach and driver and send one clear price.</p>
-        <div class="bk__contact"><small>Prefer to talk it through?</small><a href="tel:+13124146559">(312) 414-6559</a><a href="mailto:hello@gobuschicago.com">hello@gobuschicago.com</a></div>
       </aside>
-
-      <form class="bk__main form" data-form novalidate>
-        <input type="hidden" id="date" name="date" required />
-        <input type="hidden" id="time" name="time" required />
-        <input type="hidden" name="trip" value="One way" />
-        <div class="bk__type"><div class="hq__trips bk__trips" data-hint="bkHint" role="radiogroup" aria-label="Trip type"><button type="button" class="hq__trip" role="radio" data-trip-type="oneway" data-value="One way" aria-checked="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>One way</span></button><button type="button" class="hq__trip" role="radio" data-trip-type="roundtrip" data-value="Round trip" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span>Round trip</span></button><button type="button" class="hq__trip" role="radio" data-trip-type="hourly" data-value="Hourly" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Hourly</span></button></div><p class="bk__hint" id="bkHint" aria-live="polite">One way: a single ride from your pickup to your drop-off.</p></div>
-
-        <div class="bk__step" data-step="1">
-          <h3 class="bk__h"><span data-l data-oneway="Select your trip date &amp; pickup time" data-roundtrip="Select your departure date &amp; pickup time" data-hourly="Select your date &amp; start time">Select your trip date &amp; pickup time</span></h3>
-          <div class="bk__pick">
-            <div class="bk__cal">
-              <div class="bk__month">
-                <button type="button" class="bk__nav" data-m="-1" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-                <p class="bk__mlabel" aria-live="polite"></p>
-                <button type="button" class="bk__nav" data-m="1" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-              </div>
-              <div class="bk__dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-              <div class="bk__days" role="grid" aria-label="Trip date"></div>
-              <p class="bk__tz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Pickup times are in Chicago time (CT)</p>
-            </div>
-            <div class="bk__times" hidden>
-              <p class="bk__day"></p>
-              <div class="bk__slots" data-lenis-prevent role="listbox" aria-label="Pickup time"></div>
-            </div>
-          </div>
+      <form class="ct__form form" data-form novalidate aria-labelledby="ct-form-title">
+        <h3 id="ct-form-title">Send us a message</h3>
+        <p>Fill in your details and we'll get back to you by email or phone.</p>
+        <div class="ct__grid">
+          <div class="field"><label for="ct-name">Full name <i class="req" aria-hidden="true">*</i></label><input id="ct-name" name="name" autocomplete="name" placeholder="e.g. Jordan Lee" required /></div>
+          <div class="field"><label for="ct-email">Email <i class="req" aria-hidden="true">*</i></label><input id="ct-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></div>
+          <div class="field"><label for="ct-phone">Phone</label><input id="ct-phone" name="phone" type="tel" autocomplete="tel" placeholder="(312) 000-0000" /></div>
+          <div class="field"><label for="ct-subject">Subject</label><input id="ct-subject" name="subject" placeholder="e.g. Question about a trip" /></div>
+          <div class="field ct__full"><label for="ct-msg">Message <i class="req" aria-hidden="true">*</i></label><textarea id="ct-msg" name="message" placeholder="How can we help?" required></textarea></div>
         </div>
-
-        <div class="bk__step" data-step="2" hidden>
-          <button type="button" class="bk__back" aria-label="Back to date and time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <h3 class="bk__h">Enter your trip details</h3>
-          <div class="bk__grid">
-            <div class="field"><label for="name">Full name <i class="req" aria-hidden="true">*</i></label><input id="name" name="name" autocomplete="name" placeholder="e.g. Jordan Lee" required /></div>
-            <div class="field"><label for="email">Email <i class="req" aria-hidden="true">*</i></label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></div>
-            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(312) 000-0000" /></div>
-            <div class="field"><label for="pax">Passengers <i class="req" aria-hidden="true">*</i></label><input id="pax" name="pax" type="number" min="1" inputmode="numeric" placeholder="e.g. 40" required /></div>
-            <div class="field"><label for="pickup"><span data-l data-oneway="Pickup location" data-hourly="Start location">Pickup location</span> <i class="req" aria-hidden="true">*</i></label><input id="pickup" data-loc autocomplete="off" name="pickup" placeholder="Search an address or place" required /></div>
-            <div class="field" data-show="oneway roundtrip"><label for="drop"><span data-l data-oneway="Drop-off location" data-roundtrip="Destination">Drop-off location</span> <i class="req" aria-hidden="true">*</i></label><input id="drop" data-loc autocomplete="off" name="drop" placeholder="Search where you're going" required /></div>
-            <div class="field dd" data-dd="list" data-options="2 hours|3 hours|4 hours|5 hours|6 hours|8 hours|10 hours|12 hours|Not sure yet" data-required data-show="hourly"><label for="bk-hours">Hours needed <i class="req" aria-hidden="true">*</i></label><button class="dd__btn" type="button" id="bk-hours" aria-haspopup="true" aria-expanded="false"><span class="dd__tx is-ph">Select hours</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="hours" value="" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
-            <div class="field dd" data-dd="date" data-required data-show="roundtrip"><label for="bk-rdate">Return date <i class="req" aria-hidden="true">*</i></label><button class="dd__btn" type="button" id="bk-rdate" aria-haspopup="true" aria-expanded="false"><span class="dd__tx is-ph">Select a date</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="return_date" value="" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
-            <div class="field dd" data-dd="time" data-required data-show="roundtrip"><label for="bk-rtime">Return pickup time <i class="req" aria-hidden="true">*</i></label><button class="dd__btn" type="button" id="bk-rtime" aria-haspopup="true" aria-expanded="false"><span class="dd__tx">5:00 PM</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="return_time" value="17:00" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
-            <div class="field"><label for="bk-stops"><span data-l data-oneway="Stops along the way" data-hourly="Planned stops">Stops along the way</span> <small class="hq__opt">optional</small></label><input id="bk-stops" name="stops" data-stops data-ph-oneway="e.g. pick up at a hotel first" data-ph-roundtrip="Any stops out or back" data-ph-hourly="List your stops in order" placeholder="e.g. pick up at a hotel first" /></div>
-            <div class="field dd" data-dd="list" data-options="Weddings|Family Reunions|Airport Transfers|Corporate|Church Groups|Military|School Trips|Sports Teams|Group Tours|Artist &amp; Band|Resort &amp; Casino|Clubs &amp; Organizations|Conventions|Other"><label for="service">Service</label><button class="dd__btn" type="button" id="service" aria-haspopup="true" aria-expanded="false"><span class="dd__tx">Corporate</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><input type="hidden" name="service" value="Corporate" /><div class="dd__pop" data-lenis-prevent hidden></div></div>
-            <div class="field bk__full"><label for="notes">Anything else we should know?</label><textarea id="notes" name="notes" placeholder="Luggage, accessibility needs, anything else"></textarea></div>
-          </div>
-          <div class="bk__submit"><button class="btn btn--red" type="submit"><span class="btn__tx">Request my free quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><small class="fine">No obligation. We reply with pricing and availability.</small></div>
-          <div class="form__ok" role="status">Thanks. We received your request and will reply with a quote soon.</div>
-        </div>
+        <div class="ct__send"><button class="btn btn--red" type="submit"><span class="btn__tx">Send message</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><small>Need a price? <a href="index.html#quote">Request a free quote</a>.</small></div>
+        <div class="form__ok" role="status">Thanks for your message. We'll get back to you soon.</div>
       </form>
     </div>
-  </div>
-</section>
-
-<section class="section section--join ride" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="section-head rv">
-      <div><p class="eyebrow">How booking works</p>
-      <h2 id="how-title">Four stops from quote <em class="nl">to curbside.</em></h2></div>
-      <p class="lead">No back-and-forth. Share your trip once and we take it from there.</p>
-    </div>
-    <ol class="rt rv">
-        <li class="rt__stop"><p class="rt__tl"><span><mark>Stop</mark></span></p><span class="rt__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-7-8-1Z"/><path d="m12 13 8-9"/></svg></span><div class="rt__txt"><h3>Send your trip</h3><p class="rt__p">Date, pickup and drop-off, and how many people are riding.</p></div><span class="rt__br"><b>01</b></span></li>
-        <li class="rt__stop"><p class="rt__tl"><span><mark>Stop</mark></span></p><span class="rt__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></span><div class="rt__txt"><h3>Get your quote</h3><p class="rt__p">We reply with the right vehicle, availability and one clear price.</p></div><span class="rt__br"><b>02</b></span></li>
-        <li class="rt__stop"><p class="rt__tl"><span><mark>Stop</mark></span></p><span class="rt__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><div class="rt__txt"><h3>Confirm your date</h3><p class="rt__p">We lock in your coach and driver, and confirm the schedule.</p></div><span class="rt__br"><b>03</b></span></li>
-        <li class="rt__stop"><p class="rt__tl"><span><mark>Stop</mark></span></p><span class="rt__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10"/><path d="M4 16h16v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 11h16M8 19v1.5M16 19v1.5"/></svg></span><div class="rt__txt"><h3>Ride</h3><p class="rt__p">Your coach arrives on time, spotless and ready. We handle the rest.</p></div><span class="rt__br"><b>04</b></span></li>
-    </ol>
-    <div class="rt__cta"><a class="btn btn--red" href="#quote"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
   </div>
 </section>
 
@@ -2210,7 +2213,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
         <h2 id="faq-title">Chicago charter buses, <em class="nl">answered.</em></h2>
         <p class="lead">Quick answers on pricing, bus sizes, airport transfers and the Chicago City Tour.</p>
       </div>
-      <div class="faq__cta"><a class="btn btn--red" href="#quote"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+      <div class="faq__cta"><a class="btn btn--red" href="index.html#quote"><span class="btn__tx">Request a quote</span><span class="btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
     </div>
 
     <div class="faq__list rv" id="faqList">
@@ -2242,7 +2245,7 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
       <div class="foot__brand">
         <h2>Charter buses. <em class="nl">Chicago made easy.</em></h2>
         <p>From the airport curb to the stadium gate, one call moves your whole group.</p>
-        <a class="foot__cta" href="#quote">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="foot__cta" href="index.html#quote">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
       <nav aria-label="Charter services">
         <h3>Services</h3>
@@ -2417,6 +2420,8 @@ ins.forEach(inp=>{const fld=inp.closest('.field'),id='loc'+(++n);
 });
 document.addEventListener('click',e=>{document.querySelectorAll('.loc__pop').forEach(p=>{if(!p.parentElement.contains(e.target)){p.hidden=true;const i=p.parentElement.querySelector('input[data-loc]');i&&i.setAttribute('aria-expanded','false');}});});
 })();
+/* Contact form: simple required-field check before sending */
+document.querySelectorAll('.ct__form').forEach(f=>f.addEventListener('submit',e=>{let ok=true;f.querySelectorAll('[required]').forEach(x=>{const bad=!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value));x.closest('.field').classList.toggle('is-bad',bad);if(bad&&ok){ok=false;x.focus();}});if(!ok){e.preventDefault();e.stopImmediatePropagation();}},true));
 /* Quote forms: One way / Round trip / Hourly buttons show the fields each trip needs */
 document.querySelectorAll('.hq__trips').forEach(g=>{const f=g.closest('form');
 const bs=[...g.querySelectorAll('.hq__trip')],trip=f.querySelector('input[name=trip]'),hint=document.getElementById(g.dataset.hint);
@@ -2524,7 +2529,7 @@ const today=new Date();today.setHours(0,0,0,0);const maxM=new Date(today.getFull
 let view=new Date(today.getFullYear(),today.getMonth(),1),sel=null,time=null;
 const fmtD=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const TIMES=[];for(let h=5;h<=23;h++)for(const m of[0,30]){const hh=h%12||12;TIMES.push(hh+':'+(m?'30':'00')+(h<12?'am':'pm'));}
+const TIMES=[];for(let h=0;h<=23;h++)for(const m of[0,30]){const hh=h%12||12;TIMES.push(hh+':'+(m?'30':'00')+(h<12?'am':'pm'));}
 function cal(){mlabel.textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
   prevB.disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);bk.querySelector('.bk__nav[data-m="1"]').disabled=view>=maxM;
   days.innerHTML='';const first=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
@@ -2540,7 +2545,7 @@ function showTimes(){pick.classList.add('has-day');times.hidden=false;dayLbl.tex
     const nx=document.createElement('button');nx.type='button';nx.className='bk__next';nx.textContent='Next';
     a.addEventListener('click',()=>{time=t;slots.querySelectorAll('.bk__slot').forEach(r=>r.classList.toggle('is-on',r===row));});
     nx.addEventListener('click',go2);row.append(a,nx);slots.appendChild(row);});
-  const nine=[...slots.children][8];if(nine&&!time)slots.scrollTop=nine.offsetTop-slots.offsetTop;}
+  const nine=[...slots.children][18];if(nine&&!time)slots.scrollTop=nine.offsetTop-slots.offsetTop;}
 function go2(){dIn.value=iso(sel);tIn.value=time;when.hidden=false;when.querySelector('span').textContent=time+', '+sel.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
   st1.hidden=true;st2.hidden=false;setTimeout(()=>form.querySelector('#name').focus({preventScroll:true}),50);}
 bk.querySelector('.bk__back').addEventListener('click',()=>{st2.hidden=true;st1.hidden=false;});
@@ -2575,7 +2580,7 @@ all.forEach(x=>{const btn=x.querySelector('.dd__btn'),pop=x.querySelector('.dd__
 const render=()=>{if(kind==='date'){const t=new Date();t.setHours(0,0,0,0);const y=view.getFullYear(),m=view.getMonth(),first=(new Date(y,m,1).getDay()),days=new Date(y,m+1,0).getDate();const canPrev=new Date(y,m,1)>new Date(t.getFullYear(),t.getMonth(),1);
 let h=`<div class="dd__cal-h"><button type="button" class="dd__nav" data-nav="-1" aria-label="Previous month" ${canPrev?'':'disabled'}>‹</button><b>${M[m]} ${y}</b><button type="button" class="dd__nav" data-nav="1" aria-label="Next month">›</button></div><div class="dd__wk">${['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span>${d}</span>`).join('')}</div><div class="dd__days">`;
 for(let i=0;i<first;i++)h+='<span></span>';for(let d=1;d<=days;d++){const dt=new Date(y,m,d),v=iso(dt),past=dt<t;h+=`<button type="button" data-v="${v}" class="${v===hid.value?'is-on':''}${+dt===+t?' is-today':''}" ${past?'disabled':''} aria-label="${M[m]} ${d}, ${y}">${d}</button>`}
-pop.innerHTML=h+'</div>'}else{let opts=kind==='time'?Array.from({length:38},(_,i)=>{const mins=300+i*30;return[pad(mins/60|0)+':'+pad(mins%60)]}).map(([v])=>[v,fmtT(v)]):x.dataset.options.split('|').map(o=>[o,o]);
+pop.innerHTML=h+'</div>'}else{let opts=kind==='time'?Array.from({length:48},(_,i)=>{const mins=i*30;return[pad(mins/60|0)+':'+pad(mins%60)]}).map(([v])=>[v,fmtT(v)]):x.dataset.options.split('|').map(o=>[o,o]);
 pop.innerHTML='<div class="dd__list">'+opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${v===hid.value?'is-on':''}">${l}</button>`).join('')+'</div>'}};
 btn.addEventListener('click',()=>{const was=!pop.hidden;all.forEach(close);if(was)return;if(kind==='date'&&hid.value){const[y,m]=hid.value.split('-').map(Number);view=new Date(y,m-1,1)}render();pop.hidden=false;x.classList.add('open');btn.setAttribute('aria-expanded','true');const on=pop.querySelector('.is-on'),list=pop.querySelector('.dd__list');if(on&&list)list.scrollTop=on.offsetTop-list.clientHeight/2+on.offsetHeight/2;(on||pop.querySelector('.dd__days .is-today:not([disabled])')||pop.querySelector('.dd__days button:not([disabled]),.dd__list button'))?.focus({preventScroll:true})});
 pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.nav){const n=b.dataset.nav;view.setMonth(view.getMonth()+ +n);render();const nb=pop.querySelector(`[data-nav="${n}"]`);(nb&&!nb.disabled?nb:pop.querySelector('.dd__days button:not([disabled])'))?.focus({preventScroll:true});return}const v=b.dataset.v;if(kind==='date'){const[y,m,d]=v.split('-').map(Number);set(x,v,new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}))}else set(x,v,b.textContent);close(x);btn.focus()});

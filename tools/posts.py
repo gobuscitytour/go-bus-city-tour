@@ -47,7 +47,7 @@ dict(
 <li>Number of passengers and any large luggage or equipment</li>
 <li>Whether you need one way, round trip or hourly service</li>
 </ul>
-<p>With those details we can reply with one clear price. <a href="../contact.html">Request your free charter bus quote</a> or <a href="../services.html">browse our charter services</a>.</p>
+<p>With those details we can reply with one clear price. <a href="../index.html#quote">Request your free charter bus quote</a> or <a href="../services.html">browse our charter services</a>.</p>
 '''),
 
 dict(
@@ -90,7 +90,7 @@ dict(
 <li>Group size and luggage</li>
 <li>A day-of contact phone number</li>
 </ul>
-<p>Ready to plan it? <a href="../contact.html">Get a free airport transfer quote</a>, or see <a href="../services.html">all our group services</a>.</p>
+<p>Ready to plan it? <a href="../index.html#quote">Get a free airport transfer quote</a>, or see <a href="../services.html">all our group services</a>.</p>
 '''),
 
 dict(
@@ -134,7 +134,7 @@ dict(
 <li>What does the quote include: tolls, parking and gratuity?</li>
 <li>How are changes to timing handled on the day?</li>
 </ul>
-<p>Planning a Chicago wedding? <a href="../contact.html">Request a free wedding shuttle quote</a> or read about <a href="../services.html">our wedding transport service</a>.</p>
+<p>Planning a Chicago wedding? <a href="../index.html#quote">Request a free wedding shuttle quote</a> or read about <a href="../services.html">our wedding transport service</a>.</p>
 '''),
 
 dict(
@@ -172,7 +172,7 @@ dict(
 <p>A clean, modern coach and a courteous driver are part of your event. Ask about vehicle condition and how the company handles last-minute changes.</p>
 
 <h2 id="book">What to send for a quote</h2>
-<p>Event dates, hotel addresses, the venue, the expected number of riders per run and the hours you need service. <a href="../contact.html">Request a free corporate shuttle quote</a> or see <a href="../services.html">our corporate and convention services</a>.</p>
+<p>Event dates, hotel addresses, the venue, the expected number of riders per run and the hours you need service. <a href="../index.html#quote">Request a free corporate shuttle quote</a> or see <a href="../services.html">our corporate and convention services</a>.</p>
 '''),
 
 dict(
@@ -211,6 +211,6 @@ dict(
 <p>Unloading, bathroom stops and lunch always take longer with a group. Leave extra time between stops, and plan the return so students are back before dismissal.</p>
 
 <h2 id="book">Ready to book?</h2>
-<p>Send us the date, school address, destination and group size and we will reply with a clear quote. <a href="../contact.html">Request a free field trip bus quote</a> or see <a href="../services.html">our student trip service</a>.</p>
+<p>Send us the date, school address, destination and group size and we will reply with a clear quote. <a href="../index.html#quote">Request a free field trip bus quote</a> or see <a href="../services.html">our student trip service</a>.</p>
 '''),
 ]
