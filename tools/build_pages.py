@@ -130,6 +130,13 @@ def build(out, path, title, desc, parts, ld, body_class='', og_type='website', i
     if body_class: s = s.replace('<body>', f'<body class="{body_class}">', 1)
     i = s.index('<main id="main">'); j = s.index('</main>', i)
     s = s[:i] + '<main id="main">\n\n' + '\n\n'.join(parts) + '\n\n' + s[j:]
+    # The loader's photo frame grows into the hero, so it shows this page's own hero image
+    m = re.search(r'class="hero__bg"[^>]*background-image:url\(\'([^\']+)\'\)', s)
+    if m:
+        pic = m.group(1)
+        s = s.replace('<span class="lz__fill"><img src="assets/img/hero.jpg"', f'<span class="lz__fill"><img src="{pic}"', 1)
+        s = s.replace('<img class="lz__img lz__img--hero" src="assets/img/hero.jpg"', f'<img class="lz__img lz__img--hero" src="{pic}"', 1)
+        s = s.replace('<link rel="preload" as="image" href="assets/img/hero.jpg"', f'<link rel="preload" as="image" href="{pic}"', 1)
     ids = set(re.findall(r'id="([^"]+)"', s))
     def fix(m):
         t = m.group(1)
@@ -162,7 +169,7 @@ svc_names = [re.sub(r'<.*?>', '', re.search(r'<h3>(.*?)</h3>', c).group(1)) for 
 strip_names = ['Weddings', 'Family reunions', "O'Hare &amp; Midway transfers", 'Corporate travel', 'Church groups', 'Military groups', 'School trips', 'Sports teams', 'Group tours', 'Artists &amp; bands', 'Resort &amp; casino trips', 'Clubs &amp; organizations', 'Conventions']
 build('services.html', '/services', 'Charter Bus Services in Chicago',
       "Charter bus services across Chicago: weddings, O'Hare and Midway transfers, corporate events, school trips, sports teams, conventions and more. Free quotes.",
-      [hero(['Services'], 'A bus for <em>every trip</em> in Chicago.', "Weddings, airport runs, school trips, team travel and more. Pick your trip and we'll send one clear price.", '13', 'Group<br>services', 'charter', 'Scroll to all services'),
+      [hero(['Services'], 'A bus for <em>every trip</em> in Chicago.', "Weddings, airport runs, school trips, team travel and more. Pick your trip and we'll send one clear price.", '13', 'Group<br>services', 'charter', 'Scroll to all services', bg='assets/img/hero-services.jpg'),
        strip(strip_names, '#charter'), charter, ride, quote],
       [crumbs_ld([('Home', '/'), ('Services', '/services')]),
        {"@type": "ItemList", "name": "Charter bus services in Chicago", "itemListElement": [
@@ -175,7 +182,7 @@ reviews = sec('<section class="section section--join reviews"')
 home_strip = sec('<section class="tq"')
 build('about.html', '/about', 'About Us: Chicago Charter Bus Company',
       'Go Bus City Travel is a Chicago charter bus company: professional drivers, modern coaches and one clear price for group trips across Chicagoland.',
-      [hero(['About us'], "Chicago's group <em>bus team.</em>", 'Professional drivers, modern coaches and one clear price for every group trip across Chicago and the suburbs.', '✶', 'Door to door<br>Chicagoland', 'about', 'Scroll to about us'),
+      [hero(['About us'], "Chicago's group <em>bus team.</em>", 'Professional drivers, modern coaches and one clear price for every group trip across Chicago and the suburbs.', '✶', 'Door to door<br>Chicagoland', 'about', 'Scroll to about us', bg='assets/img/hero-about.jpg'),
        '<!-- ================= Services line (scroll-driven marquee) ================= -->\n' + home_strip, about, where, reviews],
       [crumbs_ld([('Home', '/'), ('About us', '/about')]),
        {"@type": "AboutPage", "url": f"{BASE}/about", "name": "About Go Bus City Travel", "about": {"@id": f"{BASE}/#business"}}],
@@ -221,7 +228,7 @@ contact_sec = f'''<section class="section" id="contact" aria-labelledby="contact
 </section>'''
 build('contact.html', '/contact', 'Contact Us',
       'Contact Go Bus City Travel: chat on WhatsApp, email us or send a message. Charter bus service across Chicago and the suburbs.',
-      [hero(['Contact'], 'Talk to us, <em>we\'re here.</em>', 'WhatsApp, email or send a message. Real people who know Chicago, ready to help with your trip.', 'Hi!', 'Say<br>hello', 'contact', 'Scroll to contact details'),
+      [hero(['Contact'], 'Talk to us, <em>we\'re here.</em>', 'WhatsApp, email or send a message. Real people who know Chicago, ready to help with your trip.', 'Hi!', 'Say<br>hello', 'contact', 'Scroll to contact details', bg='assets/img/hero-contact.jpg'),
        contact_sec, faq],
       [crumbs_ld([('Home', '/'), ('Contact', '/contact')]),
        {"@type": "ContactPage", "url": f"{BASE}/contact", "name": "Contact Go Bus City Travel", "about": {"@id": f"{BASE}/#business"},
@@ -253,7 +260,7 @@ posts_sec = f'''<section class="section" id="posts" aria-labelledby="posts-title
 </section>'''
 build('blog.html', '/blog', 'Chicago Group Travel Blog & Bus Guides',
       "Guides for group travel in Chicago: charter bus prices, O'Hare and Midway transfers, wedding shuttles, convention transport and field trip buses.",
-      [hero(['Blog'], 'Guides for <em>group travel</em> in Chicago.', 'Prices, airport transfers, weddings, events and field trips. Straight answers from the people who drive Chicago every day.', str(len(POSTS)), 'Planning<br>guides', 'posts', 'Scroll to the guides'),
+      [hero(['Blog'], 'Guides for <em>group travel</em> in Chicago.', 'Prices, airport transfers, weddings, events and field trips. Straight answers from the people who drive Chicago every day.', str(len(POSTS)), 'Planning<br>guides', 'posts', 'Scroll to the guides', bg='assets/img/hero-blog.jpg'),
        strip([p['cat'] for p in POSTS] + ['Group tours', 'Sports teams'], '#posts'), posts_sec, ride],
       [crumbs_ld([('Home', '/'), ('Blog', '/blog')]),
        {"@type": "Blog", "@id": f"{BASE}/blog#blog", "url": f"{BASE}/blog", "name": "Go Bus City Travel Blog", "publisher": {"@id": f"{BASE}/#business"}, "inLanguage": "en-US",
