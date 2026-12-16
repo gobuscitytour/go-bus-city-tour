@@ -55,7 +55,7 @@ if '<li><a href="blog.html">Blog</a></li>' not in idx:
     idx = idx.replace('<li><a href="services.html">Services</a></li>', '<li><a href="services.html">Services</a></li>\n        <li><a href="blog.html">Blog</a></li>', 1)
     idx = idx.replace('<li><a href="about.html">About us</a></li>', '<li><a href="about.html">About us</a></li>\n          <li><a href="blog.html">Blog &amp; guides</a></li>', 1)
 idx = idx.replace('<title>Go Bus City Travel</title>', '<title>Charter Bus Rental in Chicago | Go Bus City Travel</title>')
-idx = idx.replace(f'"logo": "{BASE}/assets/img/gobus-logo.svg"', f'"logo": "{BASE}/assets/img/logo2.jpeg"')
+idx = idx.replace(f'"logo": "{BASE}/assets/img/gobus-logo.svg"', f'"logo": "{BASE}/assets/img/gobus-logo.png"')
 wr('index.html', idx)
 
 # ================= 2. helpers =================
@@ -100,7 +100,7 @@ def strip(names, href):
 '''
 
 BUSINESS = {"@type": "LocalBusiness", "@id": f"{BASE}/#business", "name": "Go Bus City Travel", "url": f"{BASE}/",
-            "logo": f"{BASE}/assets/img/logo2.jpeg", "telephone": "+1-312-414-6559",
+            "logo": f"{BASE}/assets/img/gobus-logo.png", "telephone": "+1-312-414-6559",
             "address": {"@type": "PostalAddress", "streetAddress": "Michigan Ave & Monroe St", "addressLocality": "Chicago", "addressRegion": "IL", "postalCode": "60603", "addressCountry": "US"}}
 def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
@@ -194,7 +194,7 @@ contact_sec = f'''<section class="section" id="contact" aria-labelledby="contact
     </div>
     <div class="ct rv">
       <aside class="ct__info" aria-label="Contact details">
-        <span class="bk__logo"><svg class="logo" viewBox="0 0 558 190" aria-hidden="true"><use href="#gbLogo"/></svg></span>
+        <span class="bk__logo"><span class="logo gbl" aria-hidden="true"></span></span>
         <h3>Questions? <em>Just ask.</em></h3>
         <p>The fastest way to reach us is WhatsApp. Tap the button and your chat opens in the app.</p>
         <a class="ct__wa" href="{WA}" target="_blank" rel="noopener">{WA_ICON}<span><b>Chat on WhatsApp</b><small>Opens the WhatsApp app</small></span><span class="ct__go" aria-hidden="true">{ARROW}</span></a>

@@ -56,7 +56,7 @@
    "@id": "https://www.gobuschicago.com/#business",
    "name": "Go Bus City Travel",
    "url": "https://www.gobuschicago.com/",
-   "logo": "https://www.gobuschicago.com/assets/img/logo2.jpeg",
+   "logo": "https://www.gobuschicago.com/assets/img/gobus-logo.png",
    "telephone": "+1-312-414-6559",
    "address": {
     "@type": "PostalAddress",
@@ -1925,6 +1925,16 @@ footer .foot{color:#fff;background-color:#0A1424;background-image:radial-gradien
 .bk__grid>[hidden]{display:none}
 .bk__grid .field.is-new{animation:hqField .35s cubic-bezier(.2,.7,.2,1)}
 @media(prefers-reduced-motion:reduce){.bk__grid .field.is-new{animation:none}}
+/* Logo: new GO BUS Chicago City Tour mark. Navy lettering is a mask that follows `color`
+   (white on dark panels, navy on light ones); the blue streaks and red stars are an image on top. */
+.gbl{display:block;position:relative;aspect-ratio:1058/300;width:auto;flex:none}
+.gbl::before,.gbl::after{content:'';position:absolute;inset:0}
+.gbl::before{background:currentColor;-webkit-mask:url('../assets/img/gobus-logo-ink.png') center/contain no-repeat;mask:url('../assets/img/gobus-logo-ink.png') center/contain no-repeat}
+.gbl::after{background:url('../assets/img/gobus-logo-color.png') center/contain no-repeat}
+.foot__big.gbl{aspect-ratio:1058/300;width:min(440px,72%);height:auto}
+.nav__logo .logo.gbl{height:58px}
+.header.scrolled .nav__logo .logo.gbl,.header.menu-open .nav__logo .logo.gbl{height:50px}
+@media(max-width:700px){.nav__logo .logo.gbl,.header.scrolled .nav__logo .logo.gbl{height:44px}}
 /* Location search (pickup / drop-off): suggestions + map preview, OpenStreetMap data via Photon */
 .field:has(>input[data-loc]){position:relative}
 .loc__pop{width:max(100%,300px);padding:.45rem}
@@ -2050,6 +2060,32 @@ a.ct__row:hover{background:rgba(255,255,255,.15)}
 .post__cta p{margin:0 0 1.2rem;font-size:.93rem;color:var(--muted-d)}
 .post__cta em{font-family:var(--serif);font-weight:400;color:var(--sky-soft)}
 @media(max-width:1000px){.post__grid{grid-template-columns:1fr}.post__side{position:static}}
+/* ===== Header v4: one fixed shape in every state. Scrolling only fades the white bar in behind
+   the logo, links and button and changes their colour, so nothing moves, grows or shrinks. ===== */
+.header,.header.scrolled,.header.menu-open,.header.scrolled:not(.menu-open){background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.header .nav__bar,.header.scrolled .nav__bar,.header.menu-open .nav__bar,.header:not(.scrolled):not(.menu-open) .nav__bar,.header.scrolled:not(.menu-open) .nav__bar{position:relative;isolation:isolate;margin-top:12px;height:68px;padding:0 .5rem 0 1.3rem;border:0;border-radius:999px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:none}
+.nav__bar::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fff;box-shadow:0 0 0 1px rgba(10,20,36,.07),0 14px 34px rgba(10,20,36,.1);opacity:0;transition:opacity .4s ease}
+.header.scrolled .nav__bar::before,.header.menu-open .nav__bar::before{opacity:1}
+.header .nav__logo .logo.gbl,.header.scrolled .nav__logo .logo.gbl,.header.menu-open .nav__logo .logo.gbl,.header.scrolled:not(.menu-open) .nav__logo .logo.gbl{height:50px;transition:color .4s ease}
+.header .nav__right .btn,.header.scrolled:not(.menu-open) .nav__right .btn{min-height:48px}
+.nav__links,.nav__links>li>a,.nav__drop>button{transition:background .4s ease,border-color .4s ease,color .4s ease,opacity .4s ease}
+@media(max-width:1100px){
+  .header .nav__bar,.header.scrolled .nav__bar,.header.menu-open .nav__bar,.header:not(.scrolled):not(.menu-open) .nav__bar,.header.scrolled:not(.menu-open) .nav__bar{margin-top:10px;height:64px;padding:0 .45rem 0 1.1rem;border-radius:999px}
+  /* on the hero the bar is glass, then turns white: same box, only the fill changes */
+  .nav__bar::before{opacity:1;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);transition:background .4s ease,box-shadow .4s ease}
+  .header.scrolled .nav__bar::before,.header.menu-open .nav__bar::before{background:#fff;box-shadow:0 0 0 1px rgba(10,20,36,.07),0 14px 34px rgba(10,20,36,.1)}
+  .header .nav__logo .logo.gbl,.header.scrolled .nav__logo .logo.gbl,.header.menu-open .nav__logo .logo.gbl,.header.scrolled:not(.menu-open) .nav__logo .logo.gbl{height:44px}
+  .header .nav__toggle,.header.scrolled:not(.menu-open) .nav__toggle{width:46px;height:46px;border-radius:50%}
+  /* the menu opens as a card under the bar, same width and corners */
+  .nav__main{top:calc(100% + 8px);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 50px rgba(4,10,20,.16)}
+  .header:not(.menu-open) .nav__main{border-width:0;box-shadow:none}
+  .header.menu-open .nav__main{max-height:calc(100svh - 100px)}
+  .nav__links{width:auto;margin-inline:1.2rem}
+  .nav__drop.open .nav__menu{animation:navSub .3s cubic-bezier(.2,.7,.2,1)}
+  .nav__drop>button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+}
+@keyframes navSub{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.nav__drop.open .nav__menu{animation:none}}
 </style>
 </head>
 
@@ -2064,7 +2100,7 @@ a.ct__row:hover{background:rgba(255,255,255,.15)}
 <!-- ================= Loader (sculpted mark, lifts like a shutter) ================= -->
 <div class="loader" id="loader" role="status" aria-label="Loading Go Bus City Travel">
   <div class="lz">
-    <div class="lz__top"><svg class="logo lz__logo" viewBox="0 0 558 190" aria-hidden="true"><use href="#gbLogo"/></svg><span class="lz__tag">Charter &amp; private bus<br>Chicago, Illinois</span></div>
+    <div class="lz__top"><span class="logo gbl lz__logo" aria-hidden="true"></span><span class="lz__tag">Charter &amp; private bus<br>Chicago, Illinois</span></div>
     <div class="lz__stage">
       <span class="lz__word lz__word--l" aria-hidden="true">Chicago</span>
       <div class="lz__frame" id="lzFrame" aria-hidden="true">
@@ -2125,7 +2161,7 @@ a.ct__row:hover{background:rgba(255,255,255,.15)}
 <header class="header" id="nav">
   <div class="wrap nav__bar">
     <a class="nav__logo" href="../index.html" aria-label="Go Bus City Travel — home">
-      <svg class="logo" viewBox="0 0 558 190" role="img" aria-label="Go Bus City Travel"><use href="#gbLogo"/></svg>
+      <span class="logo gbl" role="img" aria-label="Go Bus City Travel"></span>
     </a>
 
     <nav class="nav__main" data-lenis-prevent aria-label="Primary">
@@ -2312,7 +2348,7 @@ a.ct__row:hover{background:rgba(255,255,255,.15)}
       <!-- TODO: replace each "#" with the real GoBus profile URL, and add target="_blank" rel="noopener" to each link -->
       <div class="foot__social"><div class="foot__soc"><p>Follow the ride</p><ul><li><a href="#" aria-label="GoBus on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></li><li><a href="#" aria-label="GoBus on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a></li><li><a href="#" aria-label="GoBus on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></a></li><li><a href="#" aria-label="GoBus on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a></li><li><a href="#" aria-label="GoBus on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.8V20h3.1zM5.3 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.2 13.6c0-3-1.6-4.9-4.2-4.9a3.6 3.6 0 0 0-3.2 1.8V8.8H9.8V20h3.1v-5.8c0-1.6.6-2.7 2.1-2.7s1.9 1.2 1.9 2.8V20h3.3z"/></svg></a></li><li><a href="#" aria-label="GoBus on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.2l-7 8 8.2 10.9h-6.4l-5-6.6L5 21.9H1.8l7.5-8.6L1.4 3h6.6l4.5 6zm-1.1 17h1.8L7.1 4.8H5.2z"/></svg></a></li></ul></div></div>
     </div>
-    <svg class="foot__big" viewBox="11 43 523 131" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Go Bus City Travel"><use href="#gbLogo" x="0" y="0" width="558" height="190"/></svg>
+    <span class="foot__big gbl" role="img" aria-label="Go Bus City Travel"></span>
     <div class="legal">
       <span>© <span id="yr">2026</span> Go Bus City Travel. Charter and private bus service in Chicago, IL.</span>
       <nav aria-label="Legal">
@@ -2332,7 +2368,7 @@ const nav=document.getElementById('nav'),toggle=document.querySelector('.nav__to
 const drop=document.querySelector('.nav__drop'),dropBtn=drop.querySelector('button');
 const closeMenu=()=>{nav.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');};
 const closeDrop=()=>{drop.classList.remove('open');dropBtn.setAttribute('aria-expanded','false');};
-toggle.addEventListener('click',()=>{const o=nav.classList.toggle('menu-open');toggle.setAttribute('aria-expanded',o);toggle.setAttribute('aria-label',o?'Close menu':'Open menu');});
+toggle.addEventListener('click',()=>{const o=nav.classList.toggle('menu-open');if(o)closeDrop();toggle.setAttribute('aria-expanded',o);toggle.setAttribute('aria-label',o?'Close menu':'Open menu');});
 dropBtn.addEventListener('click',e=>{e.stopPropagation();const o=drop.classList.toggle('open');dropBtn.setAttribute('aria-expanded',o);});
 if(matchMedia('(hover:hover) and (min-width:1101px)').matches){
   drop.addEventListener('mouseenter',()=>{drop.classList.add('open');dropBtn.setAttribute('aria-expanded','true');});
@@ -2346,7 +2382,10 @@ matchMedia('(min-width:1101px)').addEventListener('change',()=>{closeMenu();clos
 const onScroll=()=>nav.classList.toggle('scrolled',scrollY>30);onScroll();addEventListener('scroll',onScroll,{passive:true});
 // Highlight the nav link for the section in view
 const navLinks=[...document.querySelectorAll('#menu > li > a')];
-if('IntersectionObserver' in window){
+// On the other pages the current page's tab stays highlighted, like Home on the home page
+const here=navLinks.find(a=>a.getAttribute('aria-current')==='page');
+if(here)here.classList.add('active');
+else if('IntersectionObserver' in window){
   const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));}),{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('main section[id]').forEach(sec=>so.observe(sec));
 }
